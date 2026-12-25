@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waito: Package Tracker for overseas orders on iPhone</title>
+<meta name="description" content="See whether your overseas parcel is stuck in customs or out for delivery, right on your iPhone Lock Screen and Dynamic Island, as a little pixel truck.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Waito">
+<meta property="og:title" content="Overseas parcels, on your Lock Screen">
+<meta property="og:description" content="A pixel truck shows how far your AliExpress or Temu order has come.">
+<!-- 게시할 주소가 정해지면 og:image 를 전체 주소로 바꾸고 og:url, canonical, hreflang 을 추가 -->
+<meta property="og:image" content="../assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An orange pixel truck on a night road under a Dynamic Island">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6767759105">
+<meta name="theme-color" content="#0d1a28">
+<link rel="icon" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="preload" href="../assets/galmuri9-subset.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the app in English?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not fully. Field labels and buttons such as ADD are in English, but the stages, alerts and settings are in Korean for now. The stage list above tells you what each label means."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which iPhones does it work on?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It installs on iOS 18.6 or later. The Lock Screen card and Dynamic Island need iOS 26 or later in the current version. If your iPhone has no Dynamic Island, you use the Lock Screen card."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does the card stay on my Lock Screen?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS takes these cards down after eight hours. If your parcel is still on its way, Waito puts the card back and you get one alert. Between 11 pm and 8 am Korean time, only a change in status brings it back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the truck’s position live?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Waito checks the carrier’s records every five minutes and moves the truck when something changes. The map joins the places named in those records. It isn’t GPS."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why can’t it find my number?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The carrier may not have it yet, or a digit may be off. Tap 그래도 추가 (add anyway) and Waito keeps the parcel on your list and goes on checking for up to 10 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need an account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, and Waito doesn’t ask for your name or email. The tracking number, carrier, item name and memo you enter are stored on a server to look up the parcel. Delete the parcel in the app and they’re deleted there too."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="index.html"><img src="../assets/icon.png" alt="" width="36" height="36">Waito</a>
+    <a class="lang" href="../index.html" lang="ko" hreflang="ko">한국어</a>
+  </header>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Overseas parcels,<br>on your Lock Screen</h1>
+      <p>Ordered from AliExpress or Temu? A pixel truck shows whether it’s still in customs or already out for delivery, without opening an app.</p>
+      <a class="button" href="https://apps.apple.com/us/app/id6767759105">Get it on the App Store</a>
+      <p class="note">Free to use, with most app screens in Korean for now. Installs on iOS 18.6 or later; the Lock Screen card and Dynamic Island need iOS 26.</p>
+    </div>
+    <div class="phone" role="img" aria-label="Waito card on an iPhone Lock Screen: a mechanical keyboard at customs, the fourth of six stages">
+      <div class="screen" aria-hidden="true">
+        <div class="date">Wednesday, November 18</div>
+        <div class="clock">9:41</div>
+        <div class="card"><div class="parcel">
+          <div class="line"><span>Mechanical keyboard</span><b lang="ko">통관</b></div>
+          <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"><span class="truck"></span></div>
+</div>
+
+<main id="main">
+
+<section class="chapter stages">
+  <div class="wrap">
+    <h2>Six stops, customs included</h2>
+    <p>A parcel from abroad can sit in one place for days. Waito puts the whole trip on one line, so you can see what’s done and what’s left.</p>
+    <ol class="route">
+      <li><h3>Registered <small lang="ko">접수</small></h3><p>The seller has filed the shipping details.</p></li>
+      <li><h3>Shipped <small lang="ko">발송</small></h3><p>Your order leaves the sender.</p></li>
+      <li><h3>In transit <small lang="ko">국제운송</small></h3><p>It’s travelling between countries.</p></li>
+      <li class="now"><span class="truck" aria-hidden="true"></span><h3>Customs <small lang="ko">통관</small></h3><p>It’s being cleared. The truck stops here as soon as a customs scan comes in.</p></li>
+      <li><h3>Out for delivery <small lang="ko">배송출발</small></h3><p>It’s on its way to you, or waiting at a pickup point.</p></li>
+      <li><h3>Delivered <small lang="ko">배송완료</small></h3><p>You get an alert and the card clears itself.</p></li>
+    </ol>
+    <div class="aside">
+      <p>The app shows these stages in Korean, so each one is listed here with its label. Once you know that 통관 means customs, the card reads at a glance.</p>
+      <p>Deliveries within Korea work too. They run on five stages, from registered to delivered, with no customs stop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter places">
+  <div class="wrap">
+    <h2>Three places to glance at</h2>
+    <ul class="spots">
+      <li>
+        <div aria-hidden="true"><div class="island"><img src="../assets/ring.svg" alt="" width="26" height="26"><span class="truck"></span></div></div>
+        <h3>While you use other apps</h3>
+        <p>Progress sits on the left of the Dynamic Island, your truck on the right.</p>
+      </li>
+      <li>
+        <div aria-hidden="true"><div class="island-open">
+          <div>Mechanical keyboard</div>
+          <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          <div class="line"><b lang="ko">통관</b><small>2026.11.04</small></div>
+        </div></div>
+        <h3>Touch and hold</h3>
+        <p>It opens up to the item name, the current stage and the date it set off.</p>
+      </li>
+      <li class="last">
+        <div class="card" aria-hidden="true">
+          <div class="parcel">
+            <div class="line"><span>Mechanical keyboard</span><b lang="ko">통관</b></div>
+            <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          </div>
+          <div class="parcel">
+            <div class="line"><span>Figure from Japan</span><b lang="ko">국제운송</b></div>
+            <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          </div>
+        </div>
+        <div>
+          <h3>On the Lock Screen</h3>
+          <p>iPhones without a Dynamic Island get the same card. Free shows one parcel at a time, Plus shows two.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter adding">
+  <div class="wrap">
+    <h2>All you need is the number</h2>
+    <div class="adding-grid">
+      <div class="form" role="img" aria-label="Example of the form for adding a parcel: tracking number, carrier, item name and an Add button"><dl aria-hidden="true">
+        <dt>TRACKING NO.</dt><dd>LP00649238157</dd>
+        <dt>CARRIER</dt><dd><span lang="ko">자동 감지</span> (auto-detect)</dd>
+        <dt>ITEM NAME</dt><dd>Mechanical keyboard</dd>
+      </dl><p aria-hidden="true">ADD</p></div>
+      <ul class="ways">
+        <li><h3>Paste it</h3><p>The most reliable way for overseas numbers. Not sure who the carrier is? Pick <span lang="ko">자동 감지</span> (auto-detect) and Waito looks for it.</p></li>
+        <li><h3>Scan the barcode</h3><p>Point the camera at the shipping label and the number fills itself in.</p></li>
+        <li><h3>Use a screenshot</h3><p>For delivery alerts from Korean carriers. Waito reads the number, carrier and item name on your iPhone. The picture is never uploaded.</p></li>
+        <li><h3>Share it</h3><p>Send one of those alerts, as text or a screenshot, to Waito from the share sheet and the form is filled in the same way.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter carriers">
+  <div class="wrap">
+    <h2>Carriers it can track</h2>
+    <h3>International</h3>
+    <ul class="names">
+      <li>Cainiao <small>(AliExpress, Temu)</small></li><li>DHL</li><li>FedEx</li><li>UPS</li><li>USPS</li><li>Japan Post</li>
+    </ul>
+    <h3>Within Korea</h3>
+    <ul class="names home">
+      <li>CJ Logistics</li><li>Hanjin</li><li>Lotte</li><li>Korea Post</li><li>Logen</li><li>Coupang</li>
+    </ul>
+    <p class="fine">Waito is not affiliated with any of these carriers or shops. Their names are trademarks of their owners.</p>
+  </div>
+</section>
+
+<section class="chapter garage">
+  <div class="wrap">
+    <h2>Build a truck while you wait</h2>
+    <p>Try it here and every truck on this page changes. In the app, the truck you build is the one you see on your Lock Screen and Dynamic Island.</p>
+    <div class="garage-grid">
+      <div class="stand" aria-hidden="true"><span class="truck"></span></div>
+      <form autocomplete="off">
+        <fieldset class="cabs"><legend>Cab</legend><div class="parts">
+          <label><input type="radio" name="cab" id="cab-cream" checked aria-label="Cream cab, free"><span class="part" style="background-image:url(../assets/truck/cab-cream.svg)"></span>Free</label>
+          <label><input type="radio" name="cab" id="cab-blue" aria-label="Light blue cab, free"><span class="part" style="background-image:url(../assets/truck/cab-blue.svg)"></span>Free</label>
+          <label><input type="radio" name="cab" id="cab-red" aria-label="Red cab, points"><span class="part" style="background-image:url(../assets/truck/cab-red.svg)"></span>Points</label>
+          <label><input type="radio" name="cab" id="cab-mint" aria-label="Mint cab, points"><span class="part" style="background-image:url(../assets/truck/cab-mint.svg)"></span>Points</label>
+          <label><input type="radio" name="cab" id="cab-steam" aria-label="Steam locomotive, Plus"><span class="part" style="background-image:url(../assets/truck/cab-steam.svg)"></span>Plus</label>
+          <label><input type="radio" name="cab" id="cab-rex" aria-label="T. rex head, Plus"><span class="part" style="background-image:url(../assets/truck/cab-rex.svg)"></span>Plus</label>
+        </div></fieldset>
+        <fieldset class="bodies"><legend>Body</legend><div class="parts">
+          <label><input type="radio" name="body" id="body-orange" checked aria-label="Orange box, free"><span class="part" style="background-image:url(../assets/truck/body-orange.svg)"></span>Free</label>
+          <label><input type="radio" name="body" id="body-black" aria-label="Black box, free"><span class="part" style="background-image:url(../assets/truck/body-black.svg)"></span>Free</label>
+          <label><input type="radio" name="body" id="body-cream" aria-label="Cream moving box, free"><span class="part" style="background-image:url(../assets/truck/body-cream.svg)"></span>Free</label>
+          <label><input type="radio" name="body" id="body-food" aria-label="Food truck, points"><span class="part" style="background-image:url(../assets/truck/body-food.svg)"></span>Points</label>
+          <label><input type="radio" name="body" id="body-container" aria-label="Blue container, Plus"><span class="part" style="background-image:url(../assets/truck/body-container.svg)"></span>Plus</label>
+          <label><input type="radio" name="body" id="body-stego" aria-label="Stegosaurus, Plus"><span class="part" style="background-image:url(../assets/truck/body-stego.svg)"></span>Plus</label>
+        </div></fieldset>
+        <fieldset class="wheels"><legend>Wheels</legend><div class="parts">
+          <label><input type="radio" name="wheels" id="wheels-standard" checked aria-label="Standard wheels, free"><span class="part" style="background-image:url(../assets/truck/wheels-standard.svg)"></span>Free</label>
+          <label><input type="radio" name="wheels" id="wheels-chrome" aria-label="Chrome wheels, free"><span class="part" style="background-image:url(../assets/truck/wheels-chrome.svg)"></span>Free</label>
+          <label><input type="radio" name="wheels" id="wheels-gold" aria-label="Gold wheels, points"><span class="part" style="background-image:url(../assets/truck/wheels-gold.svg)"></span>Points</label>
+          <label><input type="radio" name="wheels" id="wheels-neon" aria-label="Neon wheels, points"><span class="part" style="background-image:url(../assets/truck/wheels-neon.svg)"></span>Points</label>
+          <label><input type="radio" name="wheels" id="wheels-tank" aria-label="Tank tracks, Plus"><span class="part" style="background-image:url(../assets/truck/wheels-tank.svg)"></span>Plus</label>
+          <label><input type="radio" name="wheels" id="wheels-dino" aria-label="Dinosaur legs, Plus"><span class="part" style="background-image:url(../assets/truck/wheels-dino.svg)"></span>Plus</label>
+        </div></fieldset>
+        <p class="fine">The app has 33 cabs, 39 bodies and 32 sets of wheels. Every delivered parcel earns a point, and three points unlock a truck part.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="chapter plans">
+  <div class="wrap">
+    <h2>Free and Plus</h2>
+    <table>
+      <thead><tr><th scope="col"><span class="skip">Feature</span></th><th scope="col">Free</th><th scope="col">Waito Plus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Parcels on the Lock Screen</th><td>1</td><td>2</td></tr>
+        <tr><th scope="row">Route map</th><td>One look per ad watched</td><td>Any time</td></tr>
+        <tr><th scope="row">Truck parts</th><td>7 to start, more truck parts with points</td><td>All 104, trains, dinosaurs and skeletons included</td></tr>
+        <tr><th scope="row">Truck stays out with no parcels</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Ads</th><td>Yes</td><td>None</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Waito Plus is a monthly subscription that renews automatically. The price is shown in the App Store, and you can cancel any time in Settings, under your Apple Account, Subscriptions.</p>
+  </div>
+</section>
+
+<section class="chapter faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="qa">
+      <div><h3>Is the app in English?</h3><p>Not fully. Field labels and buttons such as ADD are in English, but the stages, alerts and settings are in Korean for now. The stage list above tells you what each label means.</p></div>
+      <div><h3>Which iPhones does it work on?</h3><p>It installs on iOS 18.6 or later. The Lock Screen card and Dynamic Island need iOS 26 or later in the current version. If your iPhone has no Dynamic Island, you use the Lock Screen card.</p></div>
+      <div><h3>Does the card stay on my Lock Screen?</h3><p>iOS takes these cards down after eight hours. If your parcel is still on its way, Waito puts the card back and you get one alert. Between 11 pm and 8 am Korean time, only a change in status brings it back.</p></div>
+      <div><h3>Is the truck’s position live?</h3><p>No. Waito checks the carrier’s records every five minutes and moves the truck when something changes. The map joins the places named in those records. It isn’t GPS.</p></div>
+      <div><h3>Why can’t it find my number?</h3><p>The carrier may not have it yet, or a digit may be off. Tap <span lang="ko">그래도 추가</span> (add anyway) and Waito keeps the parcel on your list and goes on checking for up to 10 days.</p></div>
+      <div><h3>Do I need an account?</h3><p>No, and Waito doesn’t ask for your name or email. The tracking number, carrier, item name and memo you enter are stored on a server to look up the parcel. Delete the parcel in the app and they’re deleted there too.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="end">
+  <div class="wrap">
+    <h2>Start with the parcel<br>you’re waiting for</h2>
+    <a class="button" href="https://apps.apple.com/us/app/id6767759105">Get it on the App Store</a>
+  </div>
+  <div class="road" aria-hidden="true">
+    <span class="box" style="--s:56px;left:4%"></span><span class="box" style="--s:36px;left:calc(4% + 62px)"></span>
+    <span class="truck"></span>
+    <span class="box" style="--s:44px;right:9%"></span>
+  </div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Legal and contact">
+      <a href="http://158.247.223.154:3001/privacy">Privacy policy (Korean)</a>
+      <a href="http://158.247.223.154:3001/terms">Terms of use (Korean)</a>
+      <a href="mailto:sangjincha719@gmail.com">Contact: sangjincha719@gmail.com</a>
+      <a href="../index.html" lang="ko" hreflang="ko">한국어</a>
+    </nav>
+    <p>App Store, iPhone and Dynamic Island are trademarks of Apple Inc. The screens on this page are redrawn examples based on the app.</p>
+  </div>
+</footer>
+</body>
+</html>

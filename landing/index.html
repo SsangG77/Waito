@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waito - 해외직구 택배 배송조회</title>
+<meta name="description" content="해외직구 택배가 통관 중인지, 배송을 시작했는지 아이폰 잠금화면과 다이나믹 아일랜드에서 픽셀 트럭으로 보여 주는 앱이에요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Waito">
+<meta property="og:title" content="해외직구 택배, 잠금화면에서 봐요">
+<meta property="og:description" content="알리, 테무에서 주문한 물건이 어디쯤 왔는지 픽셀 트럭이 알려 줘요.">
+<!-- 게시할 주소가 정해지면 og:image 를 전체 주소로 바꾸고 og:url, canonical, hreflang 을 추가 -->
+<meta property="og:image" content="assets/og-ko.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤길을 달리는 주황색 픽셀 트럭과 다이나믹 아일랜드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6767759105">
+<meta name="theme-color" content="#0d1a28">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" href="assets/galmuri9-subset.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "어떤 아이폰에서 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "앱은 iOS 18.6 이상에서 설치돼요. 잠금화면 카드와 다이나믹 아일랜드 표시는 지금 버전에서 iOS 26 이상이 필요해요. 다이나믹 아일랜드가 없는 아이폰은 잠금화면 카드로 봐요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "잠금화면에 계속 떠 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "iOS가 8시간이 지나면 카드를 내려요. 배송이 끝나지 않았으면 Waito가 다시 띄우고, 이때 알림이 한 번 와요. 밤 11시부터 아침 8시까지는 배송 상태가 바뀔 때만 다시 띄워요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "트럭 위치가 실시간인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 택배사가 남긴 기록을 5분마다 확인해서 옮겨요. 지도도 GPS가 아니라 기록에 나온 장소를 이은 거예요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "번호를 넣었는데 조회가 안 돼요",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아직 택배사에 등록되기 전이거나 번호가 다를 수 있어요. ‘그래도 추가’를 누르면 목록에 두고 최대 10일 동안 계속 확인해요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "회원가입을 해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. 이름이나 이메일도 받지 않아요. 입력한 운송장 번호, 택배사, 상품명, 메모는 조회하려고 서버에 저장하고, 앱에서 택배를 삭제하면 서버에서도 지워요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "택배를 여러 개 넣어도 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네. 목록에는 여러 개를 넣을 수 있어요. 무료와 Plus의 차이는 잠금화면에 함께 띄우는 개수예요."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="hero">
+  <header class="wrap top">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Waito</a>
+    <a class="lang" href="en/index.html" lang="en" hreflang="en">English</a>
+  </header>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>해외직구 택배,<br>잠금화면에서 봐요</h1>
+      <p>알리, 테무에서 주문한 물건이 통관 중인지, 배송을 시작했는지 픽셀 트럭이 알려 줘요. 앱을 열지 않아도 돼요.</p>
+      <a class="button" href="https://apps.apple.com/kr/app/id6767759105">App Store에서 받기</a>
+      <p class="note">무료로 쓸 수 있어요. iOS 18.6 이상에서 설치되고,<br> 잠금화면과 다이나믹 아일랜드 표시는 iOS 26부터 돼요.</p>
+    </div>
+    <div class="phone" role="img" aria-label="아이폰 잠금화면에 뜬 Waito 카드. 알리 기계식 키보드, 여섯 단계 가운데 네 번째인 통관">
+      <div class="screen" aria-hidden="true">
+        <div class="date">11월 18일 수요일</div>
+        <div class="clock">9:41</div>
+        <div class="card"><div class="parcel">
+          <div class="line"><span>알리 기계식 키보드</span><b>통관</b></div>
+          <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+  <div class="road" aria-hidden="true"><span class="truck"></span></div>
+</div>
+
+<main id="main">
+
+<section class="chapter stages">
+  <div class="wrap">
+    <h2>통관도 보이는 여섯 단계</h2>
+    <p>해외 택배는 며칠씩 같은 자리에 있을 때가 많아요. 그래서 어디까지 왔고 무엇이 남았는지를 한 줄로 보여 줘요.</p>
+    <ol class="route">
+      <li><h3>접수</h3><p>판매자가 배송 정보를 등록했어요.</p></li>
+      <li><h3>발송</h3><p>물건이 출발지를 떠나요.</p></li>
+      <li><h3>국제운송</h3><p>나라와 나라 사이를 이동해요.</p></li>
+      <li class="now"><span class="truck" aria-hidden="true"></span><h3>통관</h3><p>세관을 거치는 중이에요. 통관 기록이 들어오면 트럭이 여기로 와요.</p></li>
+      <li><h3>배송출발</h3><p>집으로 오는 길이거나, 찾아갈 곳에 도착했어요.</p></li>
+      <li><h3>배송완료</h3><p>도착을 알리고 잠금화면 카드를 치워요.</p></li>
+    </ol>
+    <div class="aside">
+      <p>택배사가 영어나 중국어로 남긴 기록은 앱에서 <span class="nb">‘번역’을</span> 누르면 한국어로 볼 수 있어요. 번역은 아이폰 안에서 처리해요.</p>
+      <p>국내 택배도 돼요. 접수, 집화완료, 간선상차, 배송출발, 배송완료 다섯 단계로 보여 줘요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="chapter places">
+  <div class="wrap">
+    <h2>앱을 열지 않아도 보이는 곳</h2>
+    <ul class="spots">
+      <li>
+        <div aria-hidden="true"><div class="island"><img src="assets/ring.svg" alt="" width="26" height="26"><span class="truck"></span></div></div>
+        <h3>다른 앱을 쓰는 동안</h3>
+        <p>접힌 다이나믹 아일랜드 왼쪽에는 진행률, 오른쪽에는 내 트럭이 있어요.</p>
+      </li>
+      <li>
+        <div aria-hidden="true"><div class="island-open">
+          <div>알리 기계식 키보드</div>
+          <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          <div class="line"><b>통관</b><small>2026.11.04</small></div>
+        </div></div>
+        <h3>길게 누르면</h3>
+        <p>물건 이름, 지금 단계, 출발한 날짜가 펼쳐져요.</p>
+      </li>
+      <li class="last">
+        <div class="card" aria-hidden="true">
+          <div class="parcel">
+            <div class="line"><span>알리 기계식 키보드</span><b>통관</b></div>
+            <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          </div>
+          <div class="parcel">
+            <div class="line"><span>일본 피규어</span><b>국제운송</b></div>
+            <div class="bar"><i class="dot"></i><i></i><i class="dot"></i><i></i><span class="truck"></span><i></i><i class="dot"></i><i></i><i class="dot"></i><i></i><i class="dot"></i></div>
+          </div>
+        </div>
+        <div>
+          <h3>잠금화면을 켜면</h3>
+          <p>다이나믹 아일랜드가 없는 아이폰에서도 카드로 볼 수 있어요. 무료는 1개, Plus는 2개까지 함께 띄워요.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter adding">
+  <div class="wrap">
+    <h2>운송장 번호만 있으면 돼요</h2>
+    <div class="adding-grid">
+      <div class="form" role="img" aria-label="앱의 택배 추가 화면 예시. 운송장 번호, 택배사, 물건 이름을 넣는 칸과 추가 버튼"><dl aria-hidden="true">
+        <dt>TRACKING NO.</dt><dd>LP00649238157</dd>
+        <dt>CARRIER</dt><dd>자동 감지</dd>
+        <dt>ITEM NAME</dt><dd>알리 기계식 키보드</dd>
+      </dl><p aria-hidden="true">ADD</p></div>
+      <ul class="ways">
+        <li><h3>번호 붙여 넣기</h3><p>해외 운송장은 이 방법이 가장 정확해요. 택배사를 모르면 ‘자동 감지’를 고르세요.</p></li>
+        <li><h3>바코드 비추기</h3><p>송장 바코드를 카메라로 비추면 번호가 채워져요.</p></li>
+        <li><h3>캡처 사진 올리기</h3><p>카톡이나 문자로 온 국내 배송 알림을 캡처해 올리면 번호, 택배사, 상품명을 읽어요. 사진은 아이폰 안에서만 읽고 서버로 보내지 않아요.</p></li>
+        <li><h3>공유하기</h3><p>배송 알림 글이나 캡처를 Waito로 공유하면 같은 방법으로 읽어서 입력칸을 채워요.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="chapter carriers">
+  <div class="wrap">
+    <h2>조회되는 택배사</h2>
+    <h3>해외</h3>
+    <ul class="names">
+      <li>Cainiao <small>(알리, 테무)</small></li><li>DHL</li><li>FedEx</li><li>UPS</li><li>USPS</li><li>Japan Post</li>
+    </ul>
+    <h3>국내</h3>
+    <ul class="names home">
+      <li>CJ대한통운</li><li>한진택배</li><li>롯데택배</li><li>우체국택배</li><li>로젠택배</li><li>쿠팡</li>
+    </ul>
+    <p class="fine">Waito는 위 택배사나 쇼핑몰과 제휴 관계가 없는 앱이에요. 이름은 각 회사의 상표예요.</p>
+  </div>
+</section>
+
+<section class="chapter garage">
+  <div class="wrap">
+    <h2>기다리는 동안 트럭을 꾸며요</h2>
+    <p>아래에서 골라 보세요. 이 페이지를 달리는 트럭이 모두 바뀌어요. 앱에서도 고른 트럭이 잠금화면과 다이나믹 아일랜드에 그대로 나와요.</p>
+    <div class="garage-grid">
+      <div class="stand" aria-hidden="true"><span class="truck"></span></div>
+      <form autocomplete="off">
+        <fieldset class="cabs"><legend>헤드</legend><div class="parts">
+          <label><input type="radio" name="cab" id="cab-cream" checked aria-label="크림색 헤드, 무료"><span class="part" style="background-image:url(assets/truck/cab-cream.svg)"></span>무료</label>
+          <label><input type="radio" name="cab" id="cab-blue" aria-label="하늘색 헤드, 무료"><span class="part" style="background-image:url(assets/truck/cab-blue.svg)"></span>무료</label>
+          <label><input type="radio" name="cab" id="cab-red" aria-label="빨간색 헤드, 포인트"><span class="part" style="background-image:url(assets/truck/cab-red.svg)"></span>포인트</label>
+          <label><input type="radio" name="cab" id="cab-mint" aria-label="민트색 헤드, 포인트"><span class="part" style="background-image:url(assets/truck/cab-mint.svg)"></span>포인트</label>
+          <label><input type="radio" name="cab" id="cab-steam" aria-label="증기기관차 헤드, Plus"><span class="part" style="background-image:url(assets/truck/cab-steam.svg)"></span>Plus</label>
+          <label><input type="radio" name="cab" id="cab-rex" aria-label="티라노사우루스 헤드, Plus"><span class="part" style="background-image:url(assets/truck/cab-rex.svg)"></span>Plus</label>
+        </div></fieldset>
+        <fieldset class="bodies"><legend>짐칸</legend><div class="parts">
+          <label><input type="radio" name="body" id="body-orange" checked aria-label="주황색 짐칸, 무료"><span class="part" style="background-image:url(assets/truck/body-orange.svg)"></span>무료</label>
+          <label><input type="radio" name="body" id="body-black" aria-label="검은색 짐칸, 무료"><span class="part" style="background-image:url(assets/truck/body-black.svg)"></span>무료</label>
+          <label><input type="radio" name="body" id="body-cream" aria-label="크림색 이삿짐 짐칸, 무료"><span class="part" style="background-image:url(assets/truck/body-cream.svg)"></span>무료</label>
+          <label><input type="radio" name="body" id="body-food" aria-label="푸드트럭 짐칸, 포인트"><span class="part" style="background-image:url(assets/truck/body-food.svg)"></span>포인트</label>
+          <label><input type="radio" name="body" id="body-container" aria-label="파란색 컨테이너, Plus"><span class="part" style="background-image:url(assets/truck/body-container.svg)"></span>Plus</label>
+          <label><input type="radio" name="body" id="body-stego" aria-label="스테고사우루스 몸통, Plus"><span class="part" style="background-image:url(assets/truck/body-stego.svg)"></span>Plus</label>
+        </div></fieldset>
+        <fieldset class="wheels"><legend>바퀴</legend><div class="parts">
+          <label><input type="radio" name="wheels" id="wheels-standard" checked aria-label="기본 바퀴, 무료"><span class="part" style="background-image:url(assets/truck/wheels-standard.svg)"></span>무료</label>
+          <label><input type="radio" name="wheels" id="wheels-chrome" aria-label="크롬 바퀴, 무료"><span class="part" style="background-image:url(assets/truck/wheels-chrome.svg)"></span>무료</label>
+          <label><input type="radio" name="wheels" id="wheels-gold" aria-label="금색 바퀴, 포인트"><span class="part" style="background-image:url(assets/truck/wheels-gold.svg)"></span>포인트</label>
+          <label><input type="radio" name="wheels" id="wheels-neon" aria-label="네온 바퀴, 포인트"><span class="part" style="background-image:url(assets/truck/wheels-neon.svg)"></span>포인트</label>
+          <label><input type="radio" name="wheels" id="wheels-tank" aria-label="탱크 궤도, Plus"><span class="part" style="background-image:url(assets/truck/wheels-tank.svg)"></span>Plus</label>
+          <label><input type="radio" name="wheels" id="wheels-dino" aria-label="공룡 다리, Plus"><span class="part" style="background-image:url(assets/truck/wheels-dino.svg)"></span>Plus</label>
+        </div></fieldset>
+        <p class="fine">앱에는 헤드 33개, 짐칸 39개, 바퀴 32개가 있어요. 택배가 하나 도착할 때마다 1포인트가 쌓이고, 3포인트로 트럭 부품 하나를 열 수 있어요.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="chapter plans">
+  <div class="wrap">
+    <h2>무료와 Plus</h2>
+    <table>
+      <thead><tr><th scope="col"><span class="skip">항목</span></th><th scope="col">무료</th><th scope="col">Waito Plus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">잠금화면에 띄우는 택배</th><td>1개</td><td>2개</td></tr>
+        <tr><th scope="row">배송 경로 지도</th><td>광고를 끝까지 보면 1번</td><td>언제든</td></tr>
+        <tr><th scope="row">트럭 부품</th><td>기본 7개, 트럭 계열은 포인트로 추가</td><td>기차, 공룡, 해골까지 104개 전부</td></tr>
+        <tr><th scope="row">배송이 없을 때 트럭 띄워 두기</th><td>안 돼요</td><td>돼요</td></tr>
+        <tr><th scope="row">광고</th><td>나와요</td><td>안 나와요</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">Waito Plus는 한 달마다 자동으로 갱신되는 구독이에요. 가격은 App Store에서 확인할 수 있고, 해지는 아이폰의 설정, Apple 계정, 구독에서 언제든 할 수 있어요.</p>
+  </div>
+</section>
+
+<section class="chapter faq">
+  <div class="wrap">
+    <h2>자주 묻는 질문</h2>
+    <div class="qa">
+      <div><h3>어떤 아이폰에서 되나요?</h3><p>앱은 iOS 18.6 이상에서 설치돼요. 잠금화면 카드와 다이나믹 아일랜드 표시는 지금 버전에서 iOS 26 이상이 필요해요. 다이나믹 아일랜드가 없는 아이폰은 잠금화면 카드로 봐요.</p></div>
+      <div><h3>잠금화면에 계속 떠 있나요?</h3><p>iOS가 8시간이 지나면 카드를 내려요. 배송이 끝나지 않았으면 Waito가 다시 띄우고, 이때 알림이 한 번 와요. 밤 11시부터 아침 8시까지는 배송 상태가 바뀔 때만 다시 띄워요.</p></div>
+      <div><h3>트럭 위치가 실시간인가요?</h3><p>아니요. 택배사가 남긴 기록을 5분마다 확인해서 옮겨요. 지도도 GPS가 아니라 기록에 나온 장소를 이은 거예요.</p></div>
+      <div><h3>번호를 넣었는데 조회가 안 돼요</h3><p>아직 택배사에 등록되기 전이거나 번호가 다를 수 있어요. ‘그래도 추가’를 누르면 목록에 두고 최대 10일 동안 계속 확인해요.</p></div>
+      <div><h3>회원가입을 해야 하나요?</h3><p>아니요. 이름이나 이메일도 받지 않아요. 입력한 운송장 번호, 택배사, 상품명, 메모는 조회하려고 서버에 저장하고, 앱에서 택배를 삭제하면 서버에서도 지워요.</p></div>
+      <div><h3>택배를 여러 개 넣어도 되나요?</h3><p>네. 목록에는 여러 개를 넣을 수 있어요. 무료와 Plus의 차이는 잠금화면에 함께 띄우는 개수예요.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="end">
+  <div class="wrap">
+    <h2>지금 오고 있는 택배부터<br>넣어 보세요</h2>
+    <a class="button" href="https://apps.apple.com/kr/app/id6767759105">App Store에서 받기</a>
+  </div>
+  <div class="road" aria-hidden="true">
+    <span class="box" style="--s:56px;left:4%"></span><span class="box" style="--s:36px;left:calc(4% + 62px)"></span>
+    <span class="truck"></span>
+    <span class="box" style="--s:44px;right:9%"></span>
+  </div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="약관과 문의">
+      <a href="http://158.247.223.154:3001/privacy">개인정보처리방침</a>
+      <a href="http://158.247.223.154:3001/terms">이용약관</a>
+      <a href="mailto:sangjincha719@gmail.com">문의 sangjincha719@gmail.com</a>
+      <a href="en/index.html" lang="en" hreflang="en">English</a>
+    </nav>
+    <p>App Store, iPhone, Dynamic Island는 Apple Inc.의 상표예요. 화면 그림은 앱 화면을 바탕으로 다시 그린 예시예요.</p>
+  </div>
+</footer>
+</body>
+</html>
