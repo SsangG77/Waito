@@ -5,6 +5,7 @@ import { detectCarrier } from './carrierDetect.js';
 import { trackPackage17, isTrack17Configured } from './track17Api.js';
 import { resolveNewStatus, mapTrackerStatus } from './statusMapper.js';
 import { pushTrackingUpdate, reviveExpiredActivities } from './pushService.js';
+import { notifyStalledTrackings } from './stalledNotifier.js';
 import { isCredentialExpired } from './credentialMonitor.js';
 import { DeliveryStatus, STATUS_T_VALUES, CARRIERS } from '../types/delivery.js';
 import { config } from '../config.js';
@@ -300,6 +301,13 @@ export function startPollingScheduler(): void {
 
     for (const t of trackings) {
       await pollTracking(t.id);
+    }
+
+    // 방금 받은 기록을 기준으로 갱신 멈춤을 판정한다.
+    try {
+      await notifyStalledTrackings();
+    } catch (error) {
+      console.error('[Stalled] 실행 실패:', errorSummary(error));
     }
   });
 
