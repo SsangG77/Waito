@@ -6,7 +6,7 @@ import { Router, Request, Response } from 'express';
 
 const router = Router();
 
-const EFFECTIVE_DATE = '2026-07-04';
+const EFFECTIVE_DATE = '2026-12-26';
 const CONTACT_EMAIL = 'sangjincha719@gmail.com';
 const APPLE_STD_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
