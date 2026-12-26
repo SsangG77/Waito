@@ -1,6 +1,6 @@
 name: Publish landing page
 
-# landing/ 이 main에 푸시되면 https://ssangg77.github.io/Waito/ 에 게시
+# landing/ 이 main에 푸시되면 https://waito.link/ 에 게시
 # 저장소 Settings > Pages > Source 가 "GitHub Actions" 여야 동작
 on:
   push:
