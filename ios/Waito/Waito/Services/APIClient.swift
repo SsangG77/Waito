@@ -34,8 +34,11 @@ actor APIClient {
     // 운영 서버: Vultr 인스턴스에 공인 IP+HTTP 직접 접속(도메인/HTTPS 미사용, ATS 전체 허용 전제)
     #if DEBUG
     private let baseURL = "http://192.168.31.112:3000"
+    private let secureBaseURL = "http://192.168.31.112:3000"
     #else
     private let baseURL = "http://158.247.223.154:3001"
+    /// 로그인 토큰처럼 엿보이면 안 되는 값만 https 로 보낸다
+    private let secureBaseURL = "https://158.247.223.154"
     #endif
 
     private let session: URLSession
@@ -183,6 +186,17 @@ actor APIClient {
         try await get("/api/carriers")
     }
 
+    // MARK: - Admin
+
+    /// Apple 로그인 토큰을 서버가 확인한다. 등록된 관리자 계정이 아니면 403 오류
+    func requestAdminAccess(identityToken: String) async throws {
+        let _: SuccessResponse = try await post(
+            "/api/admin-access",
+            body: AdminAccessRequest(identityToken: identityToken),
+            baseURL: secureBaseURL
+        )
+    }
+
     // MARK: - HTTP Methods
 
     private func get<T: Decodable>(_ path: String) async throws -> T {
@@ -190,8 +204,8 @@ actor APIClient {
         return try await perform(request)
     }
 
-    private func post<Body: Encodable, T: Decodable>(_ path: String, body: Body) async throws -> T {
-        var request = try buildRequest(path: path, method: "POST")
+    private func post<Body: Encodable, T: Decodable>(_ path: String, body: Body, baseURL: String? = nil) async throws -> T {
+        var request = try buildRequest(path: path, method: "POST", baseURL: baseURL)
         request.httpBody = try encoder.encode(body)
         return try await perform(request)
     }
@@ -209,8 +223,8 @@ actor APIClient {
 
     // MARK: - Helpers
 
-    private func buildRequest(path: String, method: String) throws -> URLRequest {
-        guard let url = URL(string: baseURL + path) else {
+    private func buildRequest(path: String, method: String, baseURL: String? = nil) throws -> URLRequest {
+        guard let url = URL(string: (baseURL ?? self.baseURL) + path) else {
             throw APIError.invalidURL
         }
         var request = URLRequest(url: url)
@@ -265,6 +279,10 @@ actor APIClient {
 // MARK: - Helper Types
 
 private struct EmptyBody: Encodable {}
+
+private struct AdminAccessRequest: Encodable {
+    let identityToken: String
+}
 
 struct EmptyResponse: Decodable {
     init() {}

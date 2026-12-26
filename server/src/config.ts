@@ -58,6 +58,8 @@ export const config = {
 
   admin: {
     secret: process.env.ADMIN_SECRET || 'waito-admin',
+    // 앱 관리자 모드를 열 수 있는 Apple 사용자 식별자의 SHA-256. 비어 있으면 아무도 열 수 없다.
+    appleUserIdHash: (process.env.ADMIN_APPLE_USER_ID_HASH || '').trim().toLowerCase(),
   },
 
   // credential 만료 임박 등 운영 알림 이메일 (Resend HTTP API 사용, 키 없으면 비활성)

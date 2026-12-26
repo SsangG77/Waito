@@ -10,19 +10,16 @@ struct SettingsView: View {
     /// Waito Plus 행 탭 시 여는 풀스크린 페이월(구독 여부와 무관하게 노출)
     @State private var showPlusPaywall = false
 
-    // 버전 박스 5탭 → 비밀번호 팝업 → 관리자 모드 ON. 켜진 상태에서 5탭 → OFF.
+    // 버전 박스 5탭 → Apple 로그인 → 서버가 관리자 계정으로 확인하면 관리자 모드 ON. 켜진 상태에서 5탭 → OFF.
     // 관리자 모드 = 디버그 토글(TEST DATA / DEBUG SUBSCRIPTION)만 노출. 더미·구독을 자동으로 켜지 않는다.
-    @AppStorage("admin_mode") private var adminMode = false
-    @State private var versionTapCount = 0
-    @State private var showDebugPrompt = false
-    @State private var debugPassword = ""
+    @State private var admin = AdminAccessViewModel()
 
     // 디버그 토글 표시 조건: DEBUG 빌드이거나, 릴리즈에서 관리자 모드 ON
     private var showDebugTools: Bool {
         #if DEBUG
         return true
         #else
-        return adminMode
+        return admin.isEnabled
         #endif
     }
 
@@ -37,7 +34,7 @@ struct SettingsView: View {
                     settingsRow(
                         icon: "crown.fill",
                         title: "Waito Plus",
-                        subtitle: subscription.isSubscribed ? "구독 중" : "₩3,000/월"
+                        subtitle: subscription.isSubscribed ? "구독 중" : "\(subscription.monthlyPriceText ?? "₩3,300")/월"
                     )
                     .contentShape(Rectangle())
                     .onTapGesture { showPlusPaywall = true }   // 구독 중이어도 페이월 노출(CTA만 "구독중" 비활성)
@@ -81,8 +78,10 @@ struct SettingsView: View {
             PlusPaywallView()
                 .environment(subscription)   // 커버 환경 명시 재주입(자동 전파 보장 안 됨)
         }
-        .overlay {
-            if showDebugPrompt { debugPromptOverlay }
+        .alert("관리자 모드", isPresented: $admin.isShowingError) {
+            Button("확인", role: .cancel) {}
+        } message: {
+            Text(admin.errorMessage)
         }
     }
 
@@ -175,66 +174,26 @@ struct SettingsView: View {
         .pixelBox(border: Color.pixelBorder, bg: Color.pixelSurface, lineWidth: 1.5, notch: 4)
     }
 
-    // MARK: - 디버그 언락 (버전 5탭 → 비밀번호 970719)
+    // MARK: - 관리자 모드 (버전 5탭 → Apple 로그인)
 
     private func handleVersionTap() {
-        versionTapCount += 1
-        if versionTapCount >= 5 {
-            versionTapCount = 0
-            if adminMode {
-                disableAdminMode()         // 켜져 있으면 5탭으로 끄기(비번 불필요)
-            } else {
-                debugPassword = ""
-                showDebugPrompt = true     // 꺼져 있으면 비밀번호 팝업
-            }
+        guard admin.registerVersionTap() else { return }
+        if admin.isEnabled {
+            disableAdminMode()
+        } else {
+            Task { await admin.unlock() }
         }
-    }
-
-    private func submitDebugPassword() {
-        if debugPassword == "970719" {
-            adminMode = true   // 관리자 모드 ON — 토글만 노출. 더미·구독은 사용자가 토글로 직접 제어
-        }
-        debugPassword = ""
-        showDebugPrompt = false
     }
 
     /// 관리자 모드 OFF — 토글 숨김 + 토글로 켜뒀던 효과(더미/디버그 구독) 원복. 실제 구독은 건드리지 않음.
     private func disableAdminMode() {
-        adminMode = false
+        admin.disable()
         showDummyData = false                 // 더미 표시 끔(토글이 숨겨지므로 잔존 방지)
         subscription.setDebugUnlocked(false)  // 디버그 구독 해제
         Task { await service.reconcileAmbientActivity() }
     }
 
-    private var debugPromptOverlay: some View {
-        ZStack {
-            Color.black.opacity(0.6)
-                .ignoresSafeArea()
-                .onTapGesture {
-                    showDebugPrompt = false
-                    debugPassword = ""
-                }
-
-            VStack(spacing: 16) {
-                Text("DEBUG MODE")
-                    .font(pixelFont(13))
-                    .foregroundStyle(Color.pixelOrange)
-                PixelTextField(label: "PASSWORD", text: $debugPassword)
-                HStack(spacing: 10) {
-                    PixelButton(title: "CANCEL") {
-                        showDebugPrompt = false
-                        debugPassword = ""
-                    }
-                    PixelButton(title: "OK") { submitDebugPassword() }
-                }
-            }
-            .padding(20)
-            .pixelBox(border: Color.pixelBorder, bg: Color.pixelSurface, lineWidth: 1.5, notch: 4)
-            .padding(.horizontal, 40)
-        }
-    }
-
-    // MARK: - 디버그 테스트 데이터 토글 (DEBUG 빌드 또는 비번 언락 시 표시)
+    // MARK: - 디버그 테스트 데이터 토글 (DEBUG 빌드 또는 관리자 모드에서 표시)
 
     private var dummyDataToggleRow: some View {
         Button {
