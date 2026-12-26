@@ -1,0 +1,24 @@
+# Waito
+
+> Waito is a free iPhone app that tracks overseas parcels (AliExpress, Temu and others) and shows the delivery stage, customs included, as a pixel truck on the Lock Screen and Dynamic Island. 해외직구 택배의 배송조회를 아이폰 잠금화면과 다이나믹 아일랜드에서 보여 주는 앱.
+
+- Platform: iPhone, iOS 18.6 or later. The Lock Screen card and Dynamic Island need iOS 26 or later in the current version.
+- App language: mostly Korean, with some English labels.
+- Overseas stages: 접수 (registered), 발송 (shipped), 국제운송 (in transit), 통관 (customs), 배송출발 (out for delivery), 배송완료 (delivered).
+- International carriers: Cainiao (AliExpress, Temu), DHL, FedEx, UPS, USPS, Japan Post.
+- Korean carriers: CJ대한통운, 한진택배, 롯데택배, 우체국택배, 로젠택배, 쿠팡.
+- Updates: carrier records are checked every five minutes. It is not live GPS.
+- Account: none. No name or email is collected.
+- Price: free with ads, one parcel on the Lock Screen. Waito Plus, a monthly subscription, shows two parcels, removes ads and opens the route map and all truck parts.
+- Waito is not affiliated with the carriers or shops it names.
+
+## Pages
+
+- [Waito 소개 (한국어)](https://ssangg77.github.io/Waito/): 기능, 지원 택배사, 무료와 Plus 비교, 자주 묻는 질문
+- [About Waito (English)](https://ssangg77.github.io/Waito/en/): features, carriers, Free and Plus, questions
+- [배송조회와 통관 단계 안내 (한국어)](https://ssangg77.github.io/Waito/guide/): 운송장 번호 찾기, 단계별 뜻, 통관에서 멈췄을 때
+- [Tracking guide (English)](https://ssangg77.github.io/Waito/en/guide/): finding the number, what each stage means, parcels stuck in customs
+
+## Download
+
+- [App Store](https://apps.apple.com/kr/app/id6767759105)

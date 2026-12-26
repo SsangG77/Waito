@@ -31,3 +31,13 @@ jobs:
           path: landing
       - id: deployment
         uses: actions/deploy-pages@v4
+      # 바뀐 주소를 Bing, 네이버 등 IndexNow 참여 검색엔진에 알림. 실패해도 게시는 성공으로 둠
+      - name: Submit URLs to IndexNow
+        continue-on-error: true
+        run: |
+          base=https://ssangg77.github.io/Waito
+          key=80c90d901d78bddfabf3050eef001c8c
+          curl -sS --fail-with-body --retry 3 -w '\nHTTP %{http_code}\n' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"ssangg77.github.io\",\"key\":\"$key\",\"keyLocation\":\"$base/$key.txt\",\"urlList\":[\"$base/\",\"$base/en/\",\"$base/guide/\",\"$base/en/guide/\"]}" \
+            https://api.indexnow.org/indexnow

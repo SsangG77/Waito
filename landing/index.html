@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Waito - 해외직구 택배 배송조회</title>
-<meta name="description" content="해외직구 택배가 통관 중인지, 배송을 시작했는지 아이폰 잠금화면과 다이나믹 아일랜드에서 픽셀 트럭으로 보여 주는 앱이에요.">
+<title>해외직구 배송조회 앱 Waito: 알리, 테무 택배 통관 단계까지</title>
+<meta name="description" content="알리, 테무 같은 해외직구 택배의 배송조회를 아이폰 잠금화면과 다이나믹 아일랜드에서 해요. 통관 중인지, 배송을 시작했는지 픽셀 트럭이 보여 주는 무료 앱이에요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Waito">
-<meta property="og:title" content="해외직구 택배, 잠금화면에서 봐요">
+<meta property="og:title" content="해외직구 배송조회, 잠금화면에서 봐요">
 <meta property="og:description" content="알리, 테무에서 주문한 물건이 어디쯤 왔는지 픽셀 트럭이 알려 줘요.">
 <link rel="canonical" href="https://ssangg77.github.io/Waito/">
 <link rel="alternate" hreflang="ko" href="https://ssangg77.github.io/Waito/">
@@ -19,6 +19,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="밤길을 달리는 주황색 픽셀 트럭과 다이나믹 아일랜드">
+<meta name="google-site-verification" content="ao9JjPooVqJhrNqcuHWR4Ko5BvtpBMau_UbDkaSFWwA">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6767759105">
 <meta name="theme-color" content="#0d1a28">
@@ -29,55 +31,101 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
+ "@graph": [
   {
-   "@type": "Question",
-   "name": "어떤 아이폰에서 되나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "앱은 iOS 18.6 이상에서 설치돼요. 잠금화면 카드와 다이나믹 아일랜드 표시는 지금 버전에서 iOS 26 이상이 필요해요. 다이나믹 아일랜드가 없는 아이폰은 잠금화면 카드로 봐요."
-   }
+   "@type": "MobileApplication",
+   "@id": "https://ssangg77.github.io/Waito/#app",
+   "name": "Waito",
+   "description": "알리, 테무 같은 해외직구 택배의 배송조회를 아이폰 잠금화면과 다이나믹 아일랜드에서 해요. 통관 중인지, 배송을 시작했는지 픽셀 트럭이 보여 주는 무료 앱이에요.",
+   "url": "https://ssangg77.github.io/Waito/",
+   "image": "https://ssangg77.github.io/Waito/assets/icon.png",
+   "operatingSystem": "iOS 18.6 or later",
+   "applicationCategory": "UtilitiesApplication",
+   "inLanguage": "ko",
+   "installUrl": "https://apps.apple.com/kr/app/id6767759105",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+   },
+   "featureList": [
+    "해외 택배 6단계 표시(접수, 발송, 국제운송, 통관, 배송출발, 배송완료)",
+    "아이폰 잠금화면과 다이나믹 아일랜드 배송 현황",
+    "운송장 번호로 택배사 자동 감지",
+    "바코드, 캡처, 공유로 운송장 입력",
+    "Cainiao, DHL, FedEx, UPS, USPS, Japan Post와 국내 택배사 6곳 조회"
+   ]
   },
   {
-   "@type": "Question",
-   "name": "잠금화면에 계속 떠 있나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "iOS가 8시간이 지나면 카드를 내려요. 배송이 끝나지 않았으면 Waito가 다시 띄우고, 이때 알림이 한 번 와요. 밤 11시부터 아침 8시까지는 배송 상태가 바뀔 때만 다시 띄워요."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "트럭 위치가 실시간인가요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "아니요. 택배사가 남긴 기록을 5분마다 확인해서 옮겨요. 지도도 GPS가 아니라 기록에 나온 장소를 이은 거예요."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "번호를 넣었는데 조회가 안 돼요",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "아직 택배사에 등록되기 전이거나 번호가 다를 수 있어요. ‘그래도 추가’를 누르면 목록에 두고 최대 10일 동안 계속 확인해요."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "회원가입을 해야 하나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "아니요. 이름이나 이메일도 받지 않아요. 입력한 운송장 번호, 택배사, 상품명, 메모는 조회하려고 서버에 저장하고, 앱에서 택배를 삭제하면 서버에서도 지워요."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "택배를 여러 개 넣어도 되나요?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "네. 목록에는 여러 개를 넣을 수 있어요. 무료와 Plus의 차이는 잠금화면에 함께 띄우는 개수예요."
-   }
+   "@type": "FAQPage",
+   "@id": "https://ssangg77.github.io/Waito/#faq",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "알리, 테무 배송조회도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 주문 내역에 있는 운송장 번호를 넣으면 돼요. 택배사를 모르면 ‘자동 감지’를 고르세요. 번호 찾는 법과 단계별 뜻은 배송조회 안내에 정리했어요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "무료인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 배송조회, 도착 알림, 잠금화면 카드 1개는 무료이고 광고가 나와요. 카드 2개와 광고 제거는 Waito Plus 구독에 들어 있어요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 아이폰에서 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "앱은 iOS 18.6 이상에서 설치돼요. 잠금화면 카드와 다이나믹 아일랜드 표시는 지금 버전에서 iOS 26 이상이 필요해요. 다이나믹 아일랜드가 없는 아이폰은 잠금화면 카드로 봐요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "잠금화면에 계속 떠 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "iOS가 8시간이 지나면 카드를 내려요. 배송이 끝나지 않았으면 Waito가 다시 띄우고, 이때 알림이 한 번 와요. 밤 11시부터 아침 8시까지는 배송 상태가 바뀔 때만 다시 띄워요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "트럭 위치가 실시간인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 택배사가 남긴 기록을 5분마다 확인해서 옮겨요. 지도도 GPS가 아니라 기록에 나온 장소를 이은 거예요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "번호를 넣었는데 조회가 안 돼요",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아직 택배사에 등록되기 전이거나 번호가 다를 수 있어요. ‘그래도 추가’를 누르면 목록에 두고 최대 10일 동안 계속 확인해요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "회원가입을 해야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 이름이나 이메일도 받지 않아요. 입력한 운송장 번호, 택배사, 상품명, 메모는 조회하려고 서버에 저장하고, 앱에서 택배를 삭제하면 서버에서도 지워요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "택배를 여러 개 넣어도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 목록에는 여러 개를 넣을 수 있어요. 무료와 Plus의 차이는 잠금화면에 함께 띄우는 개수예요."
+     }
+    }
+   ]
   }
  ]
 }
@@ -88,12 +136,12 @@
 
 <div class="hero">
   <header class="wrap top">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="36" height="36">Waito</a>
-    <a class="lang" href="en/index.html" lang="en" hreflang="en">English</a>
+    <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Waito</a>
+    <a class="lang" href="en/" lang="en" hreflang="en">English</a>
   </header>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1>해외직구 택배,<br>잠금화면에서 봐요</h1>
+      <h1>해외직구 배송조회,<br>잠금화면에서 봐요</h1>
       <p>알리, 테무에서 주문한 물건이 통관 중인지, 배송을 시작했는지 픽셀 트럭이 알려 줘요. 앱을 열지 않아도 돼요.</p>
       <a class="button" href="https://apps.apple.com/kr/app/id6767759105">App Store에서 받기</a>
       <p class="note">무료로 쓸 수 있어요. iOS 18.6 이상에서 설치되고,<br> 잠금화면과 다이나믹 아일랜드 표시는 iOS 26부터 돼요.</p>
@@ -263,6 +311,8 @@
   <div class="wrap">
     <h2>자주 묻는 질문</h2>
     <div class="qa">
+      <div><h3>알리, 테무 배송조회도 되나요?</h3><p>네. 주문 내역에 있는 운송장 번호를 넣으면 돼요. 택배사를 모르면 ‘자동 감지’를 고르세요. 번호 찾는 법과 단계별 뜻은 <a href="guide/">배송조회 안내</a>에 정리했어요.</p></div>
+      <div><h3>무료인가요?</h3><p>네. 배송조회, 도착 알림, 잠금화면 카드 1개는 무료이고 광고가 나와요. 카드 2개와 광고 제거는 Waito Plus 구독에 들어 있어요.</p></div>
       <div><h3>어떤 아이폰에서 되나요?</h3><p>앱은 iOS 18.6 이상에서 설치돼요. 잠금화면 카드와 다이나믹 아일랜드 표시는 지금 버전에서 iOS 26 이상이 필요해요. 다이나믹 아일랜드가 없는 아이폰은 잠금화면 카드로 봐요.</p></div>
       <div><h3>잠금화면에 계속 떠 있나요?</h3><p>iOS가 8시간이 지나면 카드를 내려요. 배송이 끝나지 않았으면 Waito가 다시 띄우고, 이때 알림이 한 번 와요. 밤 11시부터 아침 8시까지는 배송 상태가 바뀔 때만 다시 띄워요.</p></div>
       <div><h3>트럭 위치가 실시간인가요?</h3><p>아니요. 택배사가 남긴 기록을 5분마다 확인해서 옮겨요. 지도도 GPS가 아니라 기록에 나온 장소를 이은 거예요.</p></div>
@@ -288,11 +338,12 @@
 </div>
 <footer class="foot">
   <div class="wrap">
-    <nav aria-label="약관과 문의">
+    <nav aria-label="안내와 약관, 문의">
+      <a href="guide/">해외직구 배송조회와 통관 단계 안내</a>
       <a href="http://158.247.223.154:3001/privacy">개인정보처리방침</a>
       <a href="http://158.247.223.154:3001/terms">이용약관</a>
       <a href="mailto:sangjincha719@gmail.com">문의 sangjincha719@gmail.com</a>
-      <a href="en/index.html" lang="en" hreflang="en">English</a>
+      <a href="en/" lang="en" hreflang="en">English</a>
     </nav>
     <p>App Store, iPhone, Dynamic Island는 Apple Inc.의 상표예요. 화면 그림은 앱 화면을 바탕으로 다시 그린 예시예요.</p>
   </div>
