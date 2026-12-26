@@ -8,7 +8,7 @@ final class SubscriptionManager {
     /// 구독 상태 미러 키 — TrackingService/위젯이 UserDefaults 로 방어적 재확인할 때 공유.
     /// (실제 구독 || 디버그 언락)의 결합 결과를 항상 여기에 동기화한다.
     static let storageKey = "waito_is_subscribed"
-    /// 디버그 언락(설정 비밀번호) 영구 키 — 실제 구독과 분리.
+    /// 디버그 언락(관리자 모드 토글) 영구 키 — 실제 구독과 분리.
     static let debugUnlockKey = "debug_unlocked"
 
     static let monthlyProductID = "com.sangjin.Waito.plus.monthly"
@@ -27,7 +27,7 @@ final class SubscriptionManager {
     /// 잠금 해제 판정 = 실제 구독 또는 디버그 언락. 기존 호출부는 이 값만 본다.
     var isSubscribed: Bool { isStoreSubscribed || isDebugUnlocked }
 
-    /// 월간 상품 / 현지화 가격(₩3,000) — App Store Connect 에서 받아옴.
+    /// 월간 상품 / 현지화 가격(₩3,300) — App Store Connect 에서 받아옴.
     var monthlyProduct: Product? { products.first(where: { $0.id == Self.monthlyProductID }) }
     var monthlyPriceText: String? { monthlyProduct?.displayPrice }
     /// 상품을 불러왔는지(구매 가능) — nil 이면 ASC 미등록/로딩중 → CTA 비활성.
@@ -37,6 +37,7 @@ final class SubscriptionManager {
     enum PurchaseOutcome { case success, cancelled, failed, unavailable }
 
     init() {
+        AdminAccessViewModel.clearPasswordEraState()
         isDebugUnlocked = UserDefaults.standard.bool(forKey: Self.debugUnlockKey)
         syncStoredFlag()
     }

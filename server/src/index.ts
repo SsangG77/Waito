@@ -10,6 +10,7 @@ import trackingsRouter from './routes/trackings.js';
 import carriersRouter from './routes/carriers.js';
 import webhooksRouter from './routes/webhooks.js';
 import adminRouter from './routes/admin.js';
+import adminAccessRouter from './routes/adminAccess.js';
 import legalRouter from './routes/legal.js';
 
 const app = express();
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use('/api/devices', devicesRouter);
 app.use('/api/trackings', trackingsRouter);
 app.use('/api/carriers', carriersRouter);
+app.use('/api/admin-access', adminAccessRouter);
 app.use('/webhooks', webhooksRouter);
 app.use('/admin', adminRouter);
 // 개인정보처리방침 / 이용약관(EULA) 정적 페이지 — 앱 구독 화면·ASC 메타데이터에서 링크
