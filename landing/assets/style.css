@@ -302,3 +302,23 @@ tbody th { color: #fff; font-weight: 600; }
   @keyframes arrive { from { transform: translateX(-70vw); } }
   @keyframes hop { 50% { transform: translateY(-6px); } }
 }
+
+/* 안내 페이지: 글 위주 */
+.prose > * { max-width: 38em; }
+.prose > h1, .prose > h2 { max-width: none; }
+.intro { padding-top: 44px; }
+.intro h1 { font-size: 36px; }
+.intro p { margin-top: 22px; font-size: 18px; }
+.chapter:has(> .prose) { padding-block: calc(var(--gap) / 3); }
+.chapter:has(> .prose):has(+ .faq) { padding-bottom: var(--gap); }
+.prose ol, .prose ul { margin-top: 24px; padding-left: 1.4em; }
+.prose ol { list-style: decimal; }
+.prose ul { list-style: square; }
+.prose li + li { margin-top: 12px; }
+.prose li::marker { color: var(--orange); }
+.prose b { color: #fff; }
+.prose dl { margin-top: 28px; }
+.prose dt { font: 20px/1.4 var(--pixel); color: #fff; }
+.prose dd { margin: 4px 0 22px; }
+.prose ol + p, .prose ul + p { margin-top: 24px; }
+@media (min-width: 720px) { .intro { padding-top: 72px; } .intro h1 { font-size: 50px; } }
