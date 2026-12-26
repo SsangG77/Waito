@@ -166,18 +166,21 @@ async function pollTracking(trackingId: number): Promise<void> {
 
     // 상태가 변경된 경우에만 단계·푸시 갱신
     if (newStatus !== tracking.current_status) {
-      db.prepare(`
+      const changed = db.prepare(`
         UPDATE trackings
         SET current_status = ?, current_t_value = ?, last_event_time = ?, updated_at = datetime('now'),
             delivered_at = CASE WHEN ? = 'delivered' THEN datetime('now') ELSE delivered_at END
-        WHERE id = ?
+        WHERE id = ? AND current_status = ?
       `).run(
         newStatus,
         STATUS_T_VALUES[newStatus],
         result.track.lastEvent.time,
         newStatus,
         trackingId,
-      );
+        tracking.current_status,
+      ).changes > 0;
+      // webhook 과 5분 조회가 겹쳐 다른 쪽이 먼저 바꿨으면 횟수와 푸시를 두 번 처리하지 않는다.
+      if (!changed) return;
 
       // 배송완료로 "전환되는 순간"에만 해당 디바이스의 누적 완료 카운트 +1
       // (old != new 이고 new == delivered 이므로 항상 진짜 전환 = 중복 카운트 없음)
@@ -353,6 +356,7 @@ export function startPollingScheduler(): void {
           t.tracking_number,
           `${config.webhookBaseUrl}/webhooks/tracker`,
         );
+        if (!result) return;   // 서버 주소가 https 가 아님 — 나머지도 전부 같은 결과
 
         db.prepare(`
           UPDATE trackings SET webhook_expires_at = ?, updated_at = datetime('now')

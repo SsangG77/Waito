@@ -175,7 +175,10 @@ export async function registerWebhook(
   carrierId: string,
   trackingNumber: string,
   callbackUrl: string,
-): Promise<{ expiresAt: string }> {
+): Promise<{ expiresAt: string } | null> {
+  // 콜백 주소는 https 만 받는다. 서버 주소가 http 인 동안은 요청하지 않고 5분 조회로만 갱신한다.
+  // WEBHOOK_BASE_URL 을 https 주소로 바꾸면 그대로 등록이 시작된다.
+  if (!callbackUrl.startsWith('https://')) return null;
   const expiresAt = new Date(Date.now() + WEBHOOK_TTL_HOURS * 60 * 60 * 1000).toISOString();
   // 테스트 운송장은 존재하지 않는 번호라 실제 webhook 등록을 건너뛴다(API 가 거부함).
   if (trackingNumber === TEST_TRACKING_NUMBER) {

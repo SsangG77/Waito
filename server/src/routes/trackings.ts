@@ -196,7 +196,7 @@ router.post('/', async (req: Request, res: Response) => {
       `${config.webhookBaseUrl}/webhooks/tracker`,
     );
     db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?')
-      .run(webhook.expiresAt, trackingId);
+      .run(webhook?.expiresAt ?? null, trackingId);
   } catch (error) {
     console.warn(`[Tracking] Webhook registration failed, will rely on polling:`, error);
   }
@@ -368,7 +368,7 @@ router.post('/:id/carrier-suggestion', async (req: Request, res: Response) => {
   if (carrier.provider === 'tracker') {
     try {
       const webhook = await registerWebhook(carrier.trackerId, tracking.tracking_number, `${config.webhookBaseUrl}/webhooks/tracker`);
-      db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?').run(webhook.expiresAt, trackingId);
+      db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?').run(webhook?.expiresAt ?? null, trackingId);
     } catch (error) {
       console.warn(`[Tracking] Webhook registration failed after carrier change:`, error);
     }
