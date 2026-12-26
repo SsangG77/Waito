@@ -46,6 +46,13 @@ enum TruckCab: String, CaseIterable, Codable, Hashable {
     case skullHead   = "31_Skeleton_SkullHead"
     case skullGhost  = "32_Skeleton_SkullGhost"
     case skullPirate = "33_Skeleton_SkullPirate"
+    // 📮 택배사 색 머리 (로고와 이름 없이 색만)
+    case courierBlueRedYellow = "34_Courier_BlueRedYellow"
+    case courierBlueBand      = "35_Courier_BlueBand"
+    case courierRedWave       = "36_Courier_RedWave"
+    case courierRedPost       = "37_Courier_RedPost"
+    case courierYellowBox     = "38_Courier_YellowBox"
+    case courierWhiteFive     = "39_Courier_WhiteFive"
 
     var imageName: String { rawValue }
     var displayName: String { catalogDisplayName(rawValue) }
@@ -104,6 +111,13 @@ enum TruckBody: String, CaseIterable, Codable, Hashable {
     case skullRibcage  = "37_Skeleton_SkullRibcage"
     case skullCoffin   = "38_Skeleton_SkullCoffin"
     case skullBonePile = "39_Skeleton_SkullBonePile"
+    // 📮 택배사 색 짐칸 (로고와 이름 없이 색만)
+    case courierBlueRedYellow = "40_Courier_BlueRedYellow"
+    case courierBlueBand      = "41_Courier_BlueBand"
+    case courierRedWave       = "42_Courier_RedWave"
+    case courierRedPost       = "43_Courier_RedPost"
+    case courierYellowBox     = "44_Courier_YellowBox"
+    case courierWhiteFive     = "45_Courier_WhiteFive"
 
     var imageName: String { rawValue }
     var displayName: String { catalogDisplayName(rawValue) }
@@ -172,7 +186,7 @@ private func catalogDisplayName(_ rawValue: String) -> String {
 enum PartTier {
     case free            // 무료 기본 제공
     case pointUnlockable // 배송완료 포인트로 해제 가능 (트럭 계열 추가 부품)
-    case plusOnly        // Waito Plus 전용 — 포인트로 불가 (탱크·기차·물탱크·건설·컨테이너)
+    case plusOnly        // Waito Plus 전용 — 포인트로 불가 (탱크, 기차, 물탱크, 건설, 컨테이너, 공룡, 해골, 택배사 색)
 }
 
 /// 부품 1개 해제 비용(포인트). 배송완료 1건 = 1포인트.
