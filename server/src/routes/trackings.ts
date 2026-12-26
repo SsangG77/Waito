@@ -5,6 +5,7 @@ import { trackPackage17 } from '../services/track17Api.js';
 import { detectCarrier } from '../services/carrierDetect.js';
 import { resolveNewStatus } from '../services/statusMapper.js';
 import { pollTracking } from '../services/pollingService.js';
+import { stalledDays, type StalledInput } from '../services/stalledRule.js';
 import { DeliveryStatus, STATUS_T_VALUES, CARRIERS } from '../types/delivery.js';
 import { config } from '../config.js';
 
@@ -12,6 +13,55 @@ const router = Router();
 
 /** 5분 조회를 멈춘 번호를 앱 열 때 다시 조회하는 번호당 최소 간격(분). */
 const OPEN_POLL_MIN_MINUTES = 30;
+
+/** 앱 목록 한 줄에 필요한 컬럼. toListItems 와 짝. */
+const LIST_COLUMNS = `
+  id, carrier_id, tracking_number, item_name, memo, current_status, current_t_value,
+  carrier_name, estimated_delivery, created_at, updated_at, last_event_time, delivered_at,
+  sub_stage, suggested_carrier_id, last_polled_at, polling_stopped_at
+`;
+type ListRow = StalledInput & { id: number; carrier_id: string; suggested_carrier_id: string | null };
+
+/**
+ * DB 행을 앱 목록 항목으로 바꾼다. 앱은 수정과 새로고침 응답으로 목록의 그 줄을 통째로 바꾸므로
+ * 목록과 같은 모양을 줘야 이벤트, 해외 여부, 갱신 멈춤 표시가 사라지지 않는다.
+ */
+function toListItems(trackings: ListRow[]) {
+  // 각 택배의 원본 이벤트를 한 번에 읽어 id별로 묶어 붙인다(가변 타임라인용).
+  const db = getDb();
+  let eventsByTracking: Record<number, unknown[]> = {};
+  if (trackings.length > 0) {
+    const ids = trackings.map((t) => t.id);
+    const placeholders = ids.map(() => '?').join(',');
+    // 좌표는 두 출처를 합친다 — 이벤트에 직접 저장된 값(해외 17TRACK)이 우선,
+    // 없으면 허브 대응표(국내 허브명을 카카오로 변환해 둔 것)에서 채운다.
+    const allEvents = db.prepare(
+      `SELECT e.*, COALESCE(e.lat, h.lat) AS lat, COALESCE(e.lon, h.lon) AS lon
+         FROM tracking_events e
+         LEFT JOIN hub_locations h ON h.name = e.location AND h.status = 'ok'
+        WHERE e.tracking_id IN (${placeholders})
+        ORDER BY e.event_time ASC`
+    ).all(...ids) as Array<{ tracking_id: number }>;
+    eventsByTracking = allEvents.reduce((acc, ev) => {
+      (acc[ev.tracking_id] ??= []).push(ev);
+      return acc;
+    }, {} as Record<number, unknown[]>);
+  }
+
+  // is_international: 해외 택배사 여부 — 앱이 6단계(통관 포함) 타임라인을 그릴지 판별하는 근거.
+  return trackings.map(({ last_polled_at, polling_stopped_at, ...t }) => {
+    const isInternational = CARRIERS.find(c => c.id === t.carrier_id)?.international === true;
+    return {
+      ...t,
+      is_international: isInternational,
+      // 갱신이 멈춘 지 며칠째인지(null = 정상) — 앱이 "N일째 갱신 없음"을 표시하는 근거.
+      stalled_days: stalledDays({ ...t, last_polled_at, polling_stopped_at }, isInternational),
+      // 다시 조회로 찾은 다른 택배사 이름 — 앱이 "OO에서 찾았어요. 바꿀까요?" 안내에 쓴다.
+      suggested_carrier_name: CARRIERS.find(c => c.id === t.suggested_carrier_id)?.name ?? null,
+      events: eventsByTracking[t.id] ?? [],
+    };
+  });
+}
 
 // POST /api/trackings — 택배 추적 등록
 router.post('/', async (req: Request, res: Response) => {
@@ -146,7 +196,7 @@ router.post('/', async (req: Request, res: Response) => {
       `${config.webhookBaseUrl}/webhooks/tracker`,
     );
     db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?')
-      .run(webhook.expiresAt, trackingId);
+      .run(webhook?.expiresAt ?? null, trackingId);
   } catch (error) {
     console.warn(`[Tracking] Webhook registration failed, will rely on polling:`, error);
   }
@@ -179,12 +229,9 @@ router.get('/', (req: Request, res: Response) => {
     return;
   }
 
-  const trackings = db.prepare(`
-    SELECT id, carrier_id, tracking_number, item_name, memo, current_status, current_t_value,
-           carrier_name, estimated_delivery, created_at, updated_at, last_event_time, delivered_at,
-           sub_stage, suggested_carrier_id
-    FROM trackings WHERE device_id = ? ORDER BY created_at DESC
-  `).all(device.id) as Array<{ id: number; carrier_id: string; suggested_carrier_id: string | null }>;
+  const trackings = db.prepare(
+    `SELECT ${LIST_COLUMNS} FROM trackings WHERE device_id = ? ORDER BY created_at DESC`
+  ).all(device.id) as ListRow[];
 
   // 5분 조회를 멈춘 번호는 앱을 열 때(이 목록 요청) 한 번 조회한다. 응답은 기다리지 않음 → 결과는 다음 목록에 반영.
   // 최소 간격 30분: tracker.delivery 가 같은 번호에 약 30분간 같은 답을 주므로 더 자주 불러도 의미 없음.
@@ -198,34 +245,7 @@ router.get('/', (req: Request, res: Response) => {
     for (const t of due) await pollTracking(t.id);
   })();
 
-  // 각 택배의 원본 이벤트를 한 번에 읽어 id별로 묶어 붙인다(가변 타임라인용).
-  let eventsByTracking: Record<number, unknown[]> = {};
-  if (trackings.length > 0) {
-    const ids = trackings.map((t) => t.id);
-    const placeholders = ids.map(() => '?').join(',');
-    // 좌표는 두 출처를 합친다 — 이벤트에 직접 저장된 값(해외 17TRACK)이 우선,
-    // 없으면 허브 대응표(국내 허브명을 카카오로 변환해 둔 것)에서 채운다.
-    const allEvents = db.prepare(
-      `SELECT e.*, COALESCE(e.lat, h.lat) AS lat, COALESCE(e.lon, h.lon) AS lon
-         FROM tracking_events e
-         LEFT JOIN hub_locations h ON h.name = e.location AND h.status = 'ok'
-        WHERE e.tracking_id IN (${placeholders})
-        ORDER BY e.event_time ASC`
-    ).all(...ids) as Array<{ tracking_id: number }>;
-    eventsByTracking = allEvents.reduce((acc, ev) => {
-      (acc[ev.tracking_id] ??= []).push(ev);
-      return acc;
-    }, {} as Record<number, unknown[]>);
-  }
-
-  // is_international: 해외 택배사 여부 — 앱이 6단계(통관 포함) 타임라인을 그릴지 판별하는 근거.
-  res.json(trackings.map((t) => ({
-    ...t,
-    is_international: CARRIERS.find(c => c.id === t.carrier_id)?.international === true,
-    // 다시 조회로 찾은 다른 택배사 이름 — 앱이 "OO에서 찾았어요. 바꿀까요?" 안내에 쓴다.
-    suggested_carrier_name: CARRIERS.find(c => c.id === t.suggested_carrier_id)?.name ?? null,
-    events: eventsByTracking[t.id] ?? [],
-  })));
+  res.json(toListItems(trackings));
 });
 
 // GET /api/trackings/:id — 상세 조회
@@ -275,13 +295,8 @@ router.put('/:id', (req: Request, res: Response) => {
     return;
   }
 
-  const updated = db.prepare(`
-    SELECT id, carrier_id, tracking_number, item_name, memo, current_status, current_t_value,
-           carrier_name, estimated_delivery, created_at, updated_at, last_event_time, delivered_at
-    FROM trackings WHERE id = ?
-  `).get(req.params.id);
-
-  res.json(updated);
+  const updated = db.prepare(`SELECT ${LIST_COLUMNS} FROM trackings WHERE id = ?`).get(req.params.id) as ListRow;
+  res.json(toListItems([updated])[0]);
 });
 
 // POST /api/trackings/:id/refresh — 수동 새로고침
@@ -295,8 +310,12 @@ router.post('/:id/refresh', async (req: Request, res: Response) => {
   try {
     await pollTracking(trackingId);
     const db = getDb();
-    const tracking = db.prepare('SELECT * FROM trackings WHERE id = ?').get(trackingId);
-    res.json(tracking);
+    const tracking = db.prepare(`SELECT ${LIST_COLUMNS} FROM trackings WHERE id = ?`).get(trackingId) as ListRow | undefined;
+    if (!tracking) {
+      res.status(404).json({ error: 'Tracking not found' });
+      return;
+    }
+    res.json(toListItems([tracking])[0]);
   } catch (error) {
     res.status(500).json({ error: 'Refresh failed' });
   }
@@ -349,7 +368,7 @@ router.post('/:id/carrier-suggestion', async (req: Request, res: Response) => {
   if (carrier.provider === 'tracker') {
     try {
       const webhook = await registerWebhook(carrier.trackerId, tracking.tracking_number, `${config.webhookBaseUrl}/webhooks/tracker`);
-      db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?').run(webhook.expiresAt, trackingId);
+      db.prepare('UPDATE trackings SET webhook_expires_at = ? WHERE id = ?').run(webhook?.expiresAt ?? null, trackingId);
     } catch (error) {
       console.warn(`[Tracking] Webhook registration failed after carrier change:`, error);
     }

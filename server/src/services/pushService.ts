@@ -2,13 +2,14 @@ import { DeliveryStatus, CARRIERS } from '../types/delivery.js';
 import { getDb } from '../db/database.js';
 import { sendLiveActivityPush, sendAlertPush, LIVE_ACTIVITY_TOPIC, type ApnsResult } from './apnsClient.js';
 import { config } from '../config.js';
+import { stalledDays } from './stalledRule.js';
 
 /**
  * iOS DeliveryAttributes.ContentState 와 정확히 일치해야 하는 구조.
  * (키/타입 불일치 시 시스템이 디코딩에 실패해 업데이트가 무시됨)
  *   ContentState { items: [TrackingItemState], truckConfig: TruckConfig }
  *   TrackingItemState { trackingNumber, status, carrierName, itemName, estimatedDelivery,
- *                       eventCount, statusLabel }
+ *                       eventCount, statusLabel, stalledDays }
  *
  * eventCount/statusLabel 은 가변 이벤트 타임라인용 compact 필드(위젯 타깃은
  * TrackingEvent 전체를 못 보므로 개수 + 최신 라벨만 전달). iOS 에선 Optional.
@@ -26,6 +27,8 @@ interface TrackingItemState {
   // subStage: 'customs'(통관 구간) | null. isInternational: 해외 택배사 여부(6단계 타임라인 판별).
   subStage?: string | null;
   isInternational?: boolean;
+  /** 갱신이 멈춘 지 며칠째인지. null = 정상 */
+  stalledDays?: number | null;
 }
 
 const STATUS_DESCRIPTIONS: Record<DeliveryStatus, string> = {
@@ -137,7 +140,7 @@ function buildDeviceItems(laTrackingIds: string | null): TrackingItemState[] {
   const db = getDb();
   const itemStmt = db.prepare(
     `SELECT tracking_number, current_status, carrier_id, carrier_name, item_name, estimated_delivery,
-            created_at, sub_stage,
+            created_at, sub_stage, last_event_time, last_polled_at, polling_stopped_at,
             (SELECT COUNT(*) FROM tracking_events e WHERE e.tracking_id = trackings.id) AS event_count,
             (SELECT e.description FROM tracking_events e WHERE e.tracking_id = trackings.id
                ORDER BY e.event_time DESC LIMIT 1) AS last_event_description
@@ -150,12 +153,13 @@ function buildDeviceItems(laTrackingIds: string | null): TrackingItemState[] {
           tracking_number: string; current_status: DeliveryStatus; carrier_id: string;
           carrier_name: string; item_name: string; estimated_delivery: string | null;
           created_at: string | null; sub_stage: string | null;
+          last_event_time: string | null; last_polled_at: string | null; polling_stopped_at: string | null;
           event_count: number; last_event_description: string | null;
         }
       | undefined;
     if (!t) continue;
     if (t.current_status === DeliveryStatus.Delivered) continue; // 도착 → LA 에서 제거
-    const carrier = CARRIERS.find(c => c.id === t.carrier_id);
+    const isInternational = CARRIERS.find(c => c.id === t.carrier_id)?.international === true;
     items.push({
       trackingNumber: t.tracking_number,
       status: t.current_status,
@@ -166,7 +170,8 @@ function buildDeviceItems(laTrackingIds: string | null): TrackingItemState[] {
       statusLabel: t.last_event_description ?? null,
       departureDate: t.created_at ?? null,
       subStage: t.sub_stage ?? null,
-      isInternational: carrier?.international === true,
+      isInternational,
+      stalledDays: stalledDays(t, isInternational),
     });
   }
   return items;
@@ -255,6 +260,63 @@ export async function pushTrackingUpdate(changedTrackingId: number, changedStatu
     };
     await sendStatusAlert(dev.device_token, dev.apns_token, changedItem, changedStatus);
   }
+}
+
+// ── 갱신 멈춤 ───────────────────────────────────────────────
+
+/** 다시 보내면 성공할 수 있는 실패인지(통신 오류, APNs 일시 장애) */
+function isRetryable(r: ApnsResult): boolean {
+  return !r.ok && !r.skipped && (r.status === 0 || r.status === 429 || r.status >= 500);
+}
+
+/**
+ * 실행 중인 Live Activity 에 바뀐 택배가 담겨 있으면 소리 없이 갱신한다.
+ * 죽은 카드는 되살리지 않는다(되살리면 배너가 뜸). 되살리기는 reviveExpiredActivities 가 맡는다.
+ * @returns 처리가 끝났는지. false 면 다음 주기에 다시 시도한다.
+ */
+export async function refreshLiveActivity(deviceId: number, changedTrackingIds: number[]): Promise<boolean> {
+  const db = getDb();
+  const dev = db
+    .prepare('SELECT live_activity_push_token AS la_token, la_tracking_ids, truck_config FROM devices WHERE id = ?')
+    .get(deviceId) as
+    | { la_token: string | null; la_tracking_ids: string | null; truck_config: string | null }
+    | undefined;
+  if (!dev?.la_token) return true;
+
+  const shown = parseIdArray(dev.la_tracking_ids);
+  if (!changedTrackingIds.some(id => shown.includes(id))) return true;
+  const items = buildDeviceItems(dev.la_tracking_ids);
+  if (items.length === 0) return true;
+
+  const result = await sendLiveActivityUpdate(dev.la_token, items, safeParseJson(dev.truck_config), false);
+  if (result.reason === 'Unregistered') {
+    db.prepare('UPDATE devices SET live_activity_push_token = NULL WHERE id = ?').run(deviceId);
+  }
+  return !isRetryable(result);
+}
+
+/**
+ * 갱신이 멈췄다는 일반 알림을 보낸다.
+ * @returns 처리가 끝났는지. false 면 다음 주기에 다시 시도한다.
+ */
+export async function sendStalledAlert(trackingId: number, days: number): Promise<boolean> {
+  const row = getDb()
+    .prepare(
+      `SELECT t.item_name, t.carrier_name, d.device_token, d.apns_token
+       FROM trackings t JOIN devices d ON d.id = t.device_id WHERE t.id = ?`,
+    )
+    .get(trackingId) as
+    | { item_name: string; carrier_name: string; device_token: string; apns_token: string | null }
+    | undefined;
+  if (!row?.apns_token) return true;
+
+  const result = await sendAlert(
+    row.device_token,
+    row.apns_token,
+    row.item_name || row.carrier_name,
+    `${days}일째 새 배송 기록이 없어요. 택배사 앱에서 직접 확인해 보세요.`,
+  );
+  return !isRetryable(result);
 }
 
 /**
@@ -380,15 +442,27 @@ async function sendStatusAlert(
   item: TrackingItemState,
   status: DeliveryStatus,
 ): Promise<void> {
+  await sendAlert(
+    deviceToken,
+    apnsToken,
+    item.itemName || item.carrierName,
+    item.statusLabel ?? STATUS_DESCRIPTIONS[status],
+  );
+}
+
+/** 일반 알림 1개를 보내고, 앱이 지워진 기기면 토큰을 비운다. */
+async function sendAlert(
+  deviceToken: string,
+  apnsToken: string,
+  title: string,
+  body: string,
+): Promise<ApnsResult> {
   const now = Math.floor(Date.now() / 1000);
   const result = await sendAlertPush({
     deviceToken: apnsToken,
     payload: {
       aps: {
-        alert: {
-          title: item.itemName || item.carrierName,
-          body: item.statusLabel ?? STATUS_DESCRIPTIONS[status],
-        },
+        alert: { title, body },
         sound: 'default',
       },
     },
@@ -403,6 +477,7 @@ async function sendStatusAlert(
       .prepare('UPDATE devices SET apns_token = NULL WHERE device_token = ? AND apns_token = ?')
       .run(deviceToken, apnsToken);
   }
+  return result;
 }
 
 // ── push-to-start ───────────────────────────────────────────
@@ -454,6 +529,12 @@ export async function sendPushToStartEvent(
   return { ok: result.ok, reason: result.reason, skipped: result.skipped };
 }
 
+/** 배너를 띄우지 않는 심야(한국 시간 23~08시)인지. 서버는 UTC 라 +9h 로 환산한다. */
+export function isQuietHoursKST(nowMs = Date.now()): boolean {
+  const kstHour = (new Date(nowMs).getUTCHours() + 9) % 24;
+  return kstHour >= 23 || kstHour < 8;
+}
+
 // ── keep-alive (8시간 한도 만료 후 재표시) ──────────────────
 
 /**
@@ -468,9 +549,7 @@ export async function sendPushToStartEvent(
  *   다음 상태 변경이나 앱 실행에서 시각이 기록된 뒤부터 keep-alive 대상이 된다.
  */
 export async function reviveExpiredActivities(): Promise<void> {
-  // 심야(KST) 억제 — 서버는 UTC 라 +9h 로 환산
-  const kstHour = (new Date().getUTCHours() + 9) % 24;
-  if (kstHour >= 23 || kstHour < 8) return;
+  if (isQuietHoursKST()) return;
 
   const db = getDb();
   const devices = db

@@ -1,0 +1,304 @@
+/* Waito 소개 페이지. 색은 앱의 Assets.xcassets/Color, 글꼴은 Galmuri9. */
+
+/* 페이지에 쓰인 글자만 담은 작은 글꼴. 문구를 고쳐 새 글자가 생기면 아래 전체 글꼴을 브라우저가 알아서 받음 */
+@font-face { font-family: "Galmuri9"; src: url("galmuri9-subset.woff") format("woff"); font-display: swap; }
+@font-face { font-family: "Galmuri9 Full"; src: url("Galmuri9-full.ttf") format("truetype"); font-display: swap; }
+
+:root {
+  --night: #0d1a28;
+  --surface: #1a2e47;
+  --blue: #3a6fa8;
+  --muted: #9fb3cc;
+  --text: #d9e6f2;
+  --orange: #e8a838;
+  --red: #a83348;
+
+  --pixel: "Galmuri9", "Galmuri9 Full", "Apple SD Gothic Neo", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  --gutter: 20px;
+  --gap: 88px;
+
+  /* 페이지의 모든 트럭이 이 세 값을 씀. 아래 '트럭 조립' 규칙이 바꿈 */
+  --cab: url("truck/cab-cream.svg");
+  --body: url("truck/body-orange.svg");
+  --wheels: url("truck/wheels-standard.svg");
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--night); color: var(--text); font: 17px/1.65 var(--sans); word-break: keep-all; overflow-wrap: break-word; }
+a { color: inherit; text-underline-offset: 4px; }
+ul, ol { list-style: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
+.chapter { padding-block: var(--gap); }
+.chapter > .wrap > h2 + p { margin-top: 20px; max-width: 38em; }
+
+h1, h2, h3 { font-family: var(--pixel); font-weight: 400; color: #fff; text-wrap: balance; }
+h1 { font-size: 40px; line-height: 1.3; }
+h2 { font-size: 30px; line-height: 1.35; }
+h3 { font-size: 20px; line-height: 1.4; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 9; background: #fff; color: var(--night); padding: 10px 16px; }
+
+/* 버튼: 앱의 픽셀 상자처럼 네 모서리가 한 칸씩 꺾임 */
+.button {
+  --n: 5px;
+  display: inline-block; padding: 17px 26px; background: var(--orange); color: var(--night);
+  font: 20px/1.2 var(--pixel); text-decoration: none; white-space: nowrap;
+  clip-path: polygon(var(--n) 0, calc(100% - var(--n)) 0, calc(100% - var(--n)) var(--n), 100% var(--n), 100% calc(100% - var(--n)), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n)) 100%, var(--n) 100%, var(--n) calc(100% - var(--n)), 0 calc(100% - var(--n)), 0 var(--n), var(--n) var(--n));
+}
+.button:hover { background: #f5c35b; }
+.button:active { transform: translateY(3px); }
+/* clip-path 가 바깥 테두리를 잘라 안쪽에 그림 */
+.button:focus-visible { outline: 3px solid var(--night); outline-offset: -8px; }
+
+/* 트럭: 24 x 18 칸 그림 세 장을 겹침 */
+.truck {
+  display: block; flex: none; width: var(--w, 48px); aspect-ratio: 24 / 18;
+  background: var(--cab) 0 0 / 100% 100%, var(--wheels) 0 0 / 100% 100%, var(--body) 0 0 / 100% 100%;
+  image-rendering: pixelated;
+}
+
+/* 머리글 */
+.top { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-block: 18px; }
+.brand, .lang, .hero-copy, .end h2 { background: var(--night); }
+.nb { white-space: nowrap; }
+.brand { display: flex; align-items: center; gap: 10px; font: 20px/1 var(--pixel); color: #fff; text-decoration: none; }
+.lang { font: 15px/1 var(--pixel); padding: 14px 0; }
+
+/* 첫 화면 */
+.hero { position: relative; overflow: hidden; background: var(--night) url("stars.svg") 50% 0 repeat-x; }
+.hero-grid { display: grid; gap: 44px; padding-top: 36px; }
+.hero-copy { justify-self: start; }
+.hero-copy p { margin-top: 22px; max-width: 30em; font-size: 18px; }
+.hero-copy .button { margin-top: 30px; }
+.hero-copy .note { margin-top: 18px; font-size: 15px; color: var(--muted); }
+.phone {
+  position: relative; justify-self: center; width: 300px; height: 380px; padding: 9px 9px 0;
+  background: #000; border-radius: 52px 52px 0 0; font-family: var(--sans);
+}
+.screen { position: relative; height: 100%; padding: 58px 9px 0; border-radius: 43px 43px 0 0; background: var(--blue); text-align: center; color: #fff; }
+.screen::before { content: ""; position: absolute; top: 12px; left: 50%; width: 88px; height: 26px; margin-left: -44px; border-radius: 13px; background: #000; }
+.date { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.clock { font-weight: 600; font-size: 84px; line-height: 1; letter-spacing: -2px; }
+.screen .card { margin-top: 34px; }
+
+/* 길: 첫 화면과 끝 화면이 함께 씀 */
+.road { position: relative; z-index: 2; height: 96px; background: var(--surface); }
+.road::after { content: ""; position: absolute; inset: 52px 0 auto; height: 6px; background: repeating-linear-gradient(90deg, var(--blue) 0 32px, transparent 32px 56px); }
+.road .truck { --w: 120px; position: absolute; z-index: 1; bottom: 62px; left: var(--gutter); }
+.box { position: absolute; bottom: 96px; width: var(--s); height: var(--s); border: 4px solid #6b4520; background: linear-gradient(90deg, #c98a3c 40%, #e8c27a 40% 60%, #c98a3c 60%); }
+
+/* 앱 화면 조각: 잠금화면 카드, 다이나믹 아일랜드 */
+.card, .island-open { font: 600 13px/1.4 var(--sans); text-align: left; color: #fff; }
+.card { background: var(--night); border-radius: 22px; }
+.parcel { padding: 14px 16px 12px; }
+.parcel + .parcel { border-top: 1px solid rgb(255 255 255 / .15); }
+.line { display: flex; justify-content: space-between; gap: 12px; }
+.line b { font-weight: 600; color: var(--orange); }
+.bar { display: flex; align-items: center; gap: 4px; height: 30px; margin-top: 4px; }
+.bar i { flex: 1; height: 1px; background: var(--orange); }
+.bar i.dot { flex: none; width: 5px; height: 5px; }
+.bar .truck ~ i { background: rgb(255 255 255 / .3); }
+.bar .truck { --w: 36px; margin: 0 2px 5px; }
+.island { display: flex; align-items: center; justify-content: space-between; width: 230px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; background: #000; }
+.island img { width: 26px; height: 26px; }
+.island .truck { --w: 36px; }
+.island-open { width: 100%; max-width: 370px; padding: 24px 26px 20px; border-radius: 42px; background: #000; font-size: 16px; }
+.island-open .bar { margin: 6px 0 4px; }
+.island-open small { font-size: 14px; color: #7394b8; }
+.island-open .line b { font-size: 14px; }
+
+/* 여섯 단계 */
+.stages { margin-top: -1px; padding-top: calc(var(--gap) * .6); background: var(--surface); }
+.route { position: relative; margin-top: 48px; }
+.route::before { content: ""; position: absolute; top: 14px; bottom: 6px; left: 8px; width: 4px; background: linear-gradient(var(--orange) 54%, var(--blue) 54%); }
+.route li { position: relative; padding: 0 0 32px 48px; }
+.route li::before { content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; background: var(--orange); }
+/* 마지막 단계 아래로 선이 삐져나오지 않게 가림 */
+.route li:last-child { background: var(--surface); padding-bottom: 0; }
+.route li.now ~ li::before { background: var(--blue); }
+.route li.now::before { content: none; }
+.route li.now h3 { color: var(--orange); }
+.route .truck { --w: 48px; position: absolute; left: -14px; top: -6px; }
+.route h3 small { font-size: 15px; color: var(--muted); }
+.aside { margin-top: 28px; display: grid; gap: 18px; }
+
+/* 보이는 곳 */
+.places { background: var(--orange); color: var(--night); }
+.places h2, .places h3 { color: var(--night); }
+.spots { display: grid; gap: 52px; margin-top: 44px; }
+.spots li > div:first-child { min-height: 44px; }
+.spots h3 { margin-top: 22px; }
+.spots p { margin-top: 6px; max-width: 30em; }
+.spots .card { max-width: 370px; }
+
+/* 추가 방법 */
+.adding-grid { display: grid; gap: 48px; margin-top: 44px; }
+.form { padding: 18px; background: var(--surface); border: 2px solid var(--blue); font: 15px/1.4 var(--pixel); }
+.form dt { color: var(--orange); font-size: 15px; }
+.form dd { margin: 8px 0 18px; padding: 13px 12px; background: var(--night); border: 2px solid var(--blue); color: var(--text); overflow-wrap: anywhere; }
+.form p { padding: 14px; text-align: center; background: var(--red); color: #fff; }
+.ways { display: grid; gap: 30px; align-content: start; }
+.ways p { margin-top: 6px; }
+
+/* 택배사 */
+.carriers { background: var(--blue); color: #fff; }
+.names { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 12px; font-family: var(--pixel); color: #fff; font-size: 30px; line-height: 1.45; }
+.names.home { font-size: 20px; }
+.names small { font-size: 20px; }
+.carriers h3 { margin-top: 44px; }
+.carriers .fine { margin-top: 36px; max-width: 44em; font-size: 15px; }
+
+/* 트럭 조립 */
+.garage { background: var(--red); color: #fff; }
+.garage-grid { display: grid; gap: 40px; margin-top: 40px; }
+.stand { display: grid; place-items: end center; align-self: start; padding: 20px 0 0; background: var(--text); overflow: hidden; }
+.stand .truck { --w: 264px; }
+.stand::after { content: ""; width: 100%; height: 34px; margin-top: -11px; background: var(--surface); }
+.stand .truck { position: relative; z-index: 1; }
+fieldset { border: 0; min-width: 0; }
+fieldset + fieldset { margin-top: 26px; }
+legend { font: 20px/1.4 var(--pixel); }
+.parts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.parts label { position: relative; display: block; padding: 6px 4px 8px; background: var(--text); color: var(--night); text-align: center; font: 15px/1.2 var(--pixel); cursor: pointer; }
+.parts input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.parts label:hover { background: #fff; }
+.parts label:has(:checked) { background: var(--orange); }
+.parts label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+.part { display: block; width: 56px; height: 56px; margin: 0 auto 4px; background-repeat: no-repeat; image-rendering: pixelated; }
+.cabs .part { background-size: 96px 72px; background-position: -46px -4px; }
+.bodies .part { background-size: 96px 72px; background-position: -2px -8px; }
+.wheels .part { background-size: 192px 144px; background-position: -4px -92px; }
+.garage .fine { margin-top: 26px; }
+
+:root:has(#cab-blue:checked)  { --cab: url("truck/cab-blue.svg"); }
+:root:has(#cab-red:checked)   { --cab: url("truck/cab-red.svg"); }
+:root:has(#cab-mint:checked)  { --cab: url("truck/cab-mint.svg"); }
+:root:has(#cab-steam:checked) { --cab: url("truck/cab-steam.svg"); }
+:root:has(#cab-rex:checked)   { --cab: url("truck/cab-rex.svg"); }
+:root:has(#body-black:checked)     { --body: url("truck/body-black.svg"); }
+:root:has(#body-cream:checked)     { --body: url("truck/body-cream.svg"); }
+:root:has(#body-food:checked)      { --body: url("truck/body-food.svg"); }
+:root:has(#body-container:checked) { --body: url("truck/body-container.svg"); }
+:root:has(#body-stego:checked)     { --body: url("truck/body-stego.svg"); }
+:root:has(#wheels-chrome:checked) { --wheels: url("truck/wheels-chrome.svg"); }
+:root:has(#wheels-gold:checked)   { --wheels: url("truck/wheels-gold.svg"); }
+:root:has(#wheels-neon:checked)   { --wheels: url("truck/wheels-neon.svg"); }
+:root:has(#wheels-tank:checked)   { --wheels: url("truck/wheels-tank.svg"); }
+:root:has(#wheels-dino:checked)   { --wheels: url("truck/wheels-dino.svg"); }
+
+/* 무료와 Plus */
+table { width: 100%; margin-top: 40px; border-collapse: collapse; }
+thead th { font: 20px/1.3 var(--pixel); color: #fff; text-align: left; }
+thead th:last-child { color: var(--orange); }
+th, td { padding: 16px 12px; vertical-align: top; text-align: left; font-weight: 400; }
+td:last-child, thead th:last-child { background: var(--surface); }
+tbody tr + tr > * { border-top: 1px solid rgb(159 179 204 / .28); }
+tbody th { color: #fff; font-weight: 600; }
+.plans .fine { margin-top: 26px; max-width: 44em; }
+
+/* 자주 묻는 질문 */
+.faq { background: var(--text); color: var(--night); }
+.faq h2, .faq h3 { color: var(--night); }
+.qa { display: grid; gap: 34px; margin-top: 40px; }
+.qa p { margin-top: 8px; }
+
+/* 끝 */
+.end { position: relative; overflow: hidden; background: var(--night) url("stars.svg") 50% 0 repeat-x; text-align: center; }
+.end .wrap { padding-block: 88px 190px; }
+.end .button { margin-top: 30px; }
+.end .road .truck { left: 50%; margin-left: -60px; }
+.foot { margin-top: -1px; background: var(--surface); padding-bottom: 44px; font-size: 15px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.foot nav a { padding: 10px 0; }
+.foot p { margin-top: 14px; max-width: 60em; color: var(--muted); }
+
+@media (max-width: 379px) {
+  h1 { font-size: 35px; }
+  h2 { font-size: 27px; }
+}
+@media (max-width: 719px) {
+  :lang(en) h1 { font-size: clamp(27px, 7.7vw, 40px); }
+}
+/* 좁은 화면의 표: 항목 이름을 한 줄로 올림 */
+@media (max-width: 719px) {
+  table, thead, tbody { display: block; }
+  thead tr, tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  thead th:first-child { display: none; }
+  tbody th { padding-left: 0; }
+  td:first-of-type, thead th:nth-child(2) { padding-left: 0; }
+  tbody th { grid-column: 1 / -1; padding-bottom: 4px; }
+  tbody tr + tr > td { border-top: 0; }
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: 40px; --gap: 120px; }
+  h1 { font-size: 60px; }
+  h2 { font-size: 40px; }
+  .qa { grid-template-columns: 1fr 1fr; gap: 48px 64px; }
+  .parts { grid-template-columns: repeat(6, 1fr); }
+  .names { font-size: 50px; }
+  .names.home { font-size: 30px; }
+  .names small { font-size: 30px; }
+  .aside { grid-template-columns: 1fr 1fr; gap: 48px; }
+  tbody th { width: 34%; }
+  th, td { padding: 20px; }
+  tbody th, thead th:first-child { padding-left: 0; }
+}
+
+@media (min-width: 1000px) {
+  h1 { font-size: 70px; line-height: 1.25; }
+  h2 { font-size: 50px; }
+  .hero-grid { grid-template-columns: 1fr 360px; gap: 40px; align-items: end; padding-top: 24px; }
+  .hero-copy { align-self: center; padding-bottom: 90px; }
+  .hero-copy p { font-size: 20px; }
+  .hero-copy .note { font-size: 16px; }
+  .phone { width: 360px; height: 480px; border-radius: 60px 60px 0 0; }
+  .screen { padding: 74px 12px 0; border-radius: 51px 51px 0 0; }
+  .screen::before { width: 104px; height: 30px; margin-left: -52px; border-radius: 15px; }
+  .date { font-size: 19px; }
+  .clock { font-size: 104px; }
+  .screen .card { margin-top: 48px; font-size: 15px; }
+  .card .truck, .island-open .truck { --w: 48px; }
+  .bar { height: 40px; }
+  .road { height: 128px; }
+  .road::after { inset: 72px 0 auto; height: 8px; }
+  .road .truck { --w: 192px; bottom: 78px; left: max(var(--gutter), calc(50vw - 580px)); }
+  .box { bottom: 128px; }
+  .end .road .truck { margin-left: -96px; }
+
+  .route { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 130px; }
+  .route::before { top: 8px; bottom: auto; left: 0; width: calc((100% + 24px) * 5 / 6); height: 4px; background: linear-gradient(90deg, var(--orange) 60%, var(--blue) 60%); }
+  .route li, .route li.now, .route li:last-child { padding: 48px 0 0; background: none; }
+  .aside { margin-top: 56px; }
+  .route li::before { top: 0; }
+  .route .truck { --w: 144px; left: -8px; top: -98px; }
+  .route h3 { font-size: 30px; }
+  .route h3 small { display: block; font-size: 15px; }
+  .route p { margin-top: 8px; font-size: 16px; }
+
+  .spots { grid-template-columns: 1fr 1fr; gap: 72px 64px; align-items: start; }
+  .spots .last { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+  .spots .last .card { order: 1; }
+  .spots h3, .qa h3, .ways h3 { font-size: 25px; }
+  .spots .last h3 { margin-top: 0; }
+  .spots .island { zoom: 1.6; }
+  .spots .island-open, .spots .card { max-width: 480px; }
+  .adding-grid { grid-template-columns: 480px 1fr; gap: 88px; align-items: start; }
+  .garage-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
+  .stand { padding-top: 80px; }
+  .stand .truck { --w: 432px; }
+  .stand::after { height: 90px; margin-top: -18px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero .road .truck { animation: arrive 2.4s steps(48) both; }
+  .parts label:has(:checked) .part { animation: hop .3s steps(3); }
+  @keyframes arrive { from { transform: translateX(-70vw); } }
+  @keyframes hop { 50% { transform: translateY(-6px); } }
+}

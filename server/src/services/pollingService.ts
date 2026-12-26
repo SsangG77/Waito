@@ -5,6 +5,7 @@ import { detectCarrier } from './carrierDetect.js';
 import { trackPackage17, isTrack17Configured } from './track17Api.js';
 import { resolveNewStatus, mapTrackerStatus } from './statusMapper.js';
 import { pushTrackingUpdate, reviveExpiredActivities } from './pushService.js';
+import { notifyStalledTrackings } from './stalledNotifier.js';
 import { isCredentialExpired } from './credentialMonitor.js';
 import { DeliveryStatus, STATUS_T_VALUES, CARRIERS } from '../types/delivery.js';
 import { config } from '../config.js';
@@ -165,18 +166,21 @@ async function pollTracking(trackingId: number): Promise<void> {
 
     // 상태가 변경된 경우에만 단계·푸시 갱신
     if (newStatus !== tracking.current_status) {
-      db.prepare(`
+      const changed = db.prepare(`
         UPDATE trackings
         SET current_status = ?, current_t_value = ?, last_event_time = ?, updated_at = datetime('now'),
             delivered_at = CASE WHEN ? = 'delivered' THEN datetime('now') ELSE delivered_at END
-        WHERE id = ?
+        WHERE id = ? AND current_status = ?
       `).run(
         newStatus,
         STATUS_T_VALUES[newStatus],
         result.track.lastEvent.time,
         newStatus,
         trackingId,
-      );
+        tracking.current_status,
+      ).changes > 0;
+      // webhook 과 5분 조회가 겹쳐 다른 쪽이 먼저 바꿨으면 횟수와 푸시를 두 번 처리하지 않는다.
+      if (!changed) return;
 
       // 배송완료로 "전환되는 순간"에만 해당 디바이스의 누적 완료 카운트 +1
       // (old != new 이고 new == delivered 이므로 항상 진짜 전환 = 중복 카운트 없음)
@@ -301,6 +305,13 @@ export function startPollingScheduler(): void {
     for (const t of trackings) {
       await pollTracking(t.id);
     }
+
+    // 방금 받은 기록을 기준으로 갱신 멈춤을 판정한다.
+    try {
+      await notifyStalledTrackings();
+    } catch (error) {
+      console.error('[Stalled] 실행 실패:', errorSummary(error));
+    }
   });
 
   // Live Activity keep-alive (30분마다) — 8시간 한도로 사라진 LA 를 push-to-start 로 되살린다.
@@ -345,6 +356,7 @@ export function startPollingScheduler(): void {
           t.tracking_number,
           `${config.webhookBaseUrl}/webhooks/tracker`,
         );
+        if (!result) return;   // 서버 주소가 https 가 아님 — 나머지도 전부 같은 결과
 
         db.prepare(`
           UPDATE trackings SET webhook_expires_at = ?, updated_at = datetime('now')

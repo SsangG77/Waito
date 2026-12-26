@@ -87,6 +87,10 @@ function runColumnMigrations(database: Database.Database): void {
   addColumnIfMissing(database, 'trackings', 'redetect_done_at', 'TEXT');
   // 다시 조회로 찾은 다른 택배사 id. 서버가 바꾸지 않고 앱이 사용자에게 바꿀지 묻는다.
   addColumnIfMissing(database, 'trackings', 'suggested_carrier_id', 'TEXT');
+  // Live Activity 에 마지막으로 보낸 갱신 멈춤 일수(NULL = 정상). 값이 달라질 때만 다시 보낸다.
+  addColumnIfMissing(database, 'trackings', 'stalled_days_sent', 'INTEGER');
+  // 갱신 멈춤 알림을 보낸 기준 기록 시각(last_event_time). 같은 멈춤에 알림을 1번만 보내는 근거.
+  addColumnIfMissing(database, 'trackings', 'stalled_alert_event', 'TEXT');
 }
 
 function addColumnIfMissing(
