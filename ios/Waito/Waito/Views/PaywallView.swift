@@ -1,7 +1,7 @@
 import SwiftUI
 import StoreKit
 
-// Waito Plus 월간 구독. 가격(₩3,000/월)은 App Store Connect 에서 설정한다(코드는 상품 ID만 참조).
+// Waito Plus 월간 구독. 가격(₩3,300/월)은 App Store Connect 에서 설정한다(코드는 상품 ID만 참조).
 // ⚠️ App Store Connect 에 동일 ID 의 자동 갱신 구독을 등록해야 페이월에 표시됨. 로컬 테스트는 Waito.storekit 사용.
 private let waitoPlusProductIDs: [String] = [
     "com.sangjin.Waito.plus.monthly"
